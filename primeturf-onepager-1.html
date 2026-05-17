@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeTurf — Prime Lawns. Zero Stress.</title>
+<meta name="description" content="Premium artificial grass solutions for Gauteng homeowners. Zero water. Zero maintenance. 10-year warranty. Free quote.">
+<meta property="og:title" content="PrimeTurf — Prime Lawns. Zero Stress.">
+<meta property="og:description" content="Premium artificial grass engineered for South Africa's climate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep: #1A2E1A;
+  --green-rich: #2D4A2D;
+  --green-mid: #3D6B3D;
+  --green-bright: #5A9E5A;
+  --green-light: #8CC98C;
+  --lime: #C8E86A;
+  --cream: #F5F0E8;
+  --warm-white: #FAF8F3;
+  --charcoal: #1C1C1C;
+  --stone: #8A8070;
+  --sand: #D4C9B0;
+  --gold: #C9A84C;
+  --r: 0.75rem;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Mulish', sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--lime);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--green-mid);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.18s ease;
+  opacity: 0.6;
+}
+body:hover .cursor { opacity: 1; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  mix-blend-mode: normal;
+  transition: background 0.3s, padding 0.3s;
+}
+nav.scrolled {
+  background: rgba(26,46,26,0.96);
+  backdrop-filter: blur(12px);
+  padding: 14px 48px;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--lime);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-cta {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--lime);
+  color: var(--green-deep);
+  padding: 10px 22px;
+  border: none;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  font-family: 'Mulish', sans-serif;
+}
+.nav-cta:hover { background: #d4f07a; transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--green-deep);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(93,158,93,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,232,106,0.08) 0%, transparent 60%);
+}
+
+/* Grass texture lines */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    175deg,
+    transparent 0px,
+    transparent 18px,
+    rgba(255,255,255,0.015) 18px,
+    rgba(255,255,255,0.015) 19px
+  );
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 100vh;
+  padding: 120px 64px 80px;
+  gap: 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-left { max-width: 580px; }
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease both;
+}
+.eyebrow-line {
+  width: 40px; height: 1px;
+  background: var(--lime);
+}
+.eyebrow-text {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lime);
+  font-weight: 600;
+}
+
+.hero-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(64px, 7vw, 96px);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero-headline em {
+  font-style: italic;
+  color: var(--lime);
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: rgba(245,240,232,0.55);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 420px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: var(--green-deep);
+  padding: 16px 32px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  background: #d4f07a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(200,232,106,0.3);
+}
+
+.btn-ghost {
+  color: var(--cream);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0.6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+.btn-ghost:hover { opacity: 1; }
+.btn-ghost::after { content: '↗'; }
+
+/* HERO STATS */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.stat-item {
+  padding: 28px 40px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.2s;
+}
+.stat-item:last-child { border-right: none; }
+.stat-item:hover { background: rgba(255,255,255,0.03); }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  color: var(--lime);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.45);
+}
+
+/* HERO RIGHT */
+.hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 1.2s 0.5s ease both;
+}
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+.hero-card-main {
+  background: var(--green-rich);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card-main::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(200,232,106,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.card-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-label::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--lime);
+}
+
+.lawn-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 24px;
+}
+
+.lawn-side {
+  padding: 24px 20px;
+  position: relative;
+}
+
+.lawn-before {
+  background: repeating-linear-gradient(
+    45deg,
+    #2a1a0a 0px, #2a1a0a 4px,
+    #3a2a15 4px, #3a2a15 8px
+  );
+}
+
+.lawn-after {
+  background: repeating-linear-gradient(
+    135deg,
+    #2d5a2d 0px, #2d5a2d 3px,
+    #3d7a3d 3px, #3d7a3d 6px
+  );
+}
+
+.lawn-tag {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.lawn-before .lawn-tag { background: rgba(0,0,0,0.5); color: #a08060; }
+.lawn-after .lawn-tag { background: rgba(200,232,106,0.2); color: var(--lime); }
+
+.lawn-desc { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.lawn-after .lawn-desc { color: rgba(200,232,106,0.8); }
+
+.vs-divider {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  background: var(--charcoal);
+  color: var(--sand);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+}
+
+.hero-card-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.card-sub-text { font-size: 11px; color: rgba(245,240,232,0.4); }
+.card-sub-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+  background: rgba(200,232,106,0.1);
+  padding: 5px 12px;
+}
+
+.hero-floating-tag {
+  position: absolute;
+  bottom: -20px; left: -20px;
+  background: var(--lime);
+  color: var(--green-deep);
+  padding: 12px 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* PROBLEM SECTION */
+.problem {
+  background: var(--cream);
+  padding: 120px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.problem::before {
+  content: 'PROBLEM';
+  position: absolute;
+  top: 40px; right: -20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 140px;
+  color: rgba(0,0,0,0.04);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.eyebrow-line-dark { width: 40px; height: 1px; background: var(--green-mid); }
+.eyebrow-text-dark {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  font-weight: 600;
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.problem-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--green-deep);
+  margin-bottom: 24px;
+}
+.problem-headline em { font-style: italic; color: var(--green-mid); }
+
+.problem-body {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--stone);
+  font-weight: 300;
+  max-width: 440px;
+}
+
+.pain-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pain-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: start;
+  gap: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  transition: background 0.2s;
+}
+.pain-item:first-child { border-top: 1px solid rgba(0,0,0,0.07); }
+
+.pain-icon {
+  font-size: 18px;
+  padding-top: 2px;
+}
+
+.pain-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--charcoal);
+  font-weight: 300;
+}
+
+/* SERVICES */
+.services {
+  background: var(--green-deep);
+  padding: 120px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.services::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 300px;
+  background: linear-gradient(to top, rgba(200,232,106,0.04), transparent);
+  pointer-events: none;
+}
+
+.services-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: end;
+  margin-bottom: 72px;
+}
+
+.services-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--cream);
+}
+.services-headline em { font-style: italic; color: var(--lime); }
+
+.services-intro {
+  font-size: 14px;
+  color: rgba(245,240,232,0.5);
+  line-height: 1.8;
+  font-weight: 300;
+  align-self: end;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card {
+  background: var(--green-rich);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.service-card:hover { background: #354e35; }
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.service-card:hover::after { transform: scaleX(1); }
+
+.service-badge {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgba(200,232,106,0.12);
+  color: var(--lime);
+  padding: 4px 10px;
+  margin-bottom: 20px;
+}
+
+.service-badge.popular {
+  background: var(--lime);
+  color: var(--green-deep);
+  font-weight: 700;
+}
+
+.service-badge.premium {
+  background: rgba(201,168,76,0.15);
+  color: var(--gold);
+}
+
+.service-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.service-desc {
+  font-size: 13px;
+  color: rgba(245,240,232,0.5);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* PROCESS */
+.process {
+  background: var(--warm-white);
+  padding: 120px 64px;
+  position: relative;
+}
+
+.process::before {
+  content: 'PROCESS';
+  position: absolute;
+  bottom: 20px; left: -10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 140px;
+  color: rgba(0,0,0,0.035);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.process-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.process-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--green-deep);
+  margin-bottom: 16px;
+}
+.process-headline em { font-style: italic; color: var(--green-mid); }
+
+.process-sub {
+  font-size: 14px;
+  color: var(--stone);
+  font-weight: 300;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 32px; left: 12%; right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green-light), transparent);
+}
+
+.step {
+  padding: 0 32px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-num {
+  width: 64px; height: 64px;
+  border: 1px solid var(--green-bright);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  color: var(--green-mid);
+  background: var(--warm-white);
+  transition: all 0.3s;
+}
+
+.step:hover .step-num {
+  background: var(--green-deep);
+  color: var(--lime);
+  border-color: var(--lime);
+  transform: scale(1.1);
+}
+
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--green-deep);
+  margin-bottom: 12px;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* WHY */
+.why {
+  background: var(--cream);
+  padding: 120px 64px;
+}
+
+.why-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: end;
+  margin-bottom: 72px;
+}
+
+.why-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--green-deep);
+}
+.why-headline em { font-style: italic; color: var(--green-mid); }
+
+.why-intro {
+  font-size: 14px;
+  color: var(--stone);
+  line-height: 1.8;
+  font-weight: 300;
+  align-self: end;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.why-card {
+  background: var(--warm-white);
+  padding: 36px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.why-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green-mid);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+.why-card:hover::before { transform: scaleX(1); }
+
+.why-icon {
+  font-size: 24px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.why-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--green-deep);
+  margin-bottom: 10px;
+}
+
+.why-text {
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* TESTIMONIAL */
+.testimonial {
+  background: var(--green-deep);
+  padding: 120px 64px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.testimonial::before {
+  content: '"';
+  position: absolute;
+  top: -40px; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 400px;
+  color: rgba(200,232,106,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.testimonial-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.5;
+  max-width: 700px;
+  margin: 0 auto 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-quote em { color: var(--lime); font-style: normal; }
+
+.testimonial-author {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.45);
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-warranty {
+  margin-top: 64px;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 20px 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.warranty-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--lime);
+  line-height: 1;
+}
+
+.warranty-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.5);
+  text-align: left;
+}
+
+/* CTA */
+.cta {
+  background: var(--lime);
+  padding: 100px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 60px,
+    rgba(26,46,26,0.04) 60px, rgba(26,46,26,0.04) 61px
+  );
+}
+
+.cta-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 64px;
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cta-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--green-deep);
+}
+.cta-headline em { font-style: italic; }
+
+.cta-sub {
+  font-size: 14px;
+  color: rgba(26,46,26,0.6);
+  margin-top: 12px;
+  font-weight: 300;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  min-width: 200px;
+}
+
+.btn-dark {
+  background: var(--green-deep);
+  color: var(--lime);
+  padding: 18px 36px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  transition: all 0.2s;
+  width: 100%;
+}
+.btn-dark:hover {
+  background: #0e1e0e;
+  box-shadow: 0 12px 40px rgba(26,46,26,0.3);
+  transform: translateY(-2px);
+}
+
+.btn-wa {
+  background: transparent;
+  color: var(--green-deep);
+  border: 1px solid rgba(26,46,26,0.3);
+  padding: 14px 28px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  transition: all 0.2s;
+  width: 100%;
+}
+.btn-wa:hover {
+  background: rgba(26,46,26,0.08);
+}
+
+/* FOOTER */
+footer {
+  background: var(--charcoal);
+  padding: 64px;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto 48px;
+}
+
+.footer-brand {}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.14em;
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+
+.footer-tagline {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-contact-item {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-contact-item:hover { color: var(--lime); }
+
+.footer-col-title {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  margin-bottom: 20px;
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links-list a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-links-list a:hover { color: var(--lime); }
+.footer-links-list a::before { content: '→'; font-size: 11px; opacity: 0.4; }
+
+.footer-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.qr-box {
+  width: 80px; height: 80px;
+  background: var(--warm-white);
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 2px;
+  padding: 8px;
+}
+
+.qr-cell {
+  background: var(--charcoal);
+  border-radius: 1px;
+}
+.qr-cell.w { background: transparent; }
+
+.qr-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-copy {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.05em;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 20px;
+}
+.footer-legal a {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-legal a:hover { color: var(--lime); }
+
+/* SCROLL ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  .hero-inner { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+  .hero-right { display: none; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .problem, .services, .process, .why, .testimonial, .cta, footer { padding: 80px 24px; }
+  .problem-grid, .services-header, .why-header { grid-template-columns: 1fr; gap: 32px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .steps::before { display: none; }
+  .why-grid { grid-template-columns: 1fr; }
+  .cta-inner { grid-template-columns: 1fr; }
+  .cta-actions { flex-direction: row; flex-wrap: wrap; width: 100%; }
+  .btn-dark, .btn-wa { width: auto; flex: 1; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .stat-item { padding: 20px; }
+  .steps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">PrimeTurf</a>
+  <ul class="nav-links">
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Gauteng · Est. 2026 · South Africa</span>
+      </div>
+      <h1 class="hero-headline">Prime Lawns.<br><em>Zero Stress.</em></h1>
+      <p class="hero-sub">Transform any outdoor space into a flawless, zero-maintenance green oasis — engineered for South Africa's climate, built for homeowners who demand perfection.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get Your Free Quote</a>
+        <a href="#solutions" class="btn-ghost">View Solutions</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="card-label">Real Results</div>
+          <div class="lawn-compare" style="position:relative">
+            <div class="lawn-side lawn-before">
+              <span class="lawn-tag">Before</span>
+              <p class="lawn-desc">Dead lawn. Brown patches. Wasted weekends.</p>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="lawn-side lawn-after">
+              <span class="lawn-tag">After</span>
+              <p class="lawn-desc">Flawless. Forever. PrimeTurf.</p>
+            </div>
+          </div>
+          <div class="hero-card-sub">
+            <span class="card-sub-text">Avg. installation time</span>
+            <span class="card-sub-badge">48 Hours</span>
+          </div>
+        </div>
+        <div class="hero-floating-tag">✓ Gauteng-Wide Service</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Year Warranty</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0L</div>
+      <div class="stat-label">Water Required</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48H</div>
+      <div class="stat-label">Avg Install Time</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">UV+</div>
+      <div class="stat-label">SA-Engineered</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="problem-grid">
+    <div class="reveal">
+      <div class="section-eyebrow">
+        <div class="eyebrow-line-dark"></div>
+        <span class="eyebrow-text-dark">The Reality</span>
+      </div>
+      <h2 class="problem-headline">South Africa's Lawns Were <em>Dying</em> Before Us</h2>
+      <p class="problem-body">Water restrictions. Load-shedding killing irrigation. 40°C highveld summers. Brown patches from June to August. Weekends stolen by lawnmowers. Homeowners across Gauteng were losing the battle — and paying a fortune in the process.</p>
+      <br><p class="problem-body">PrimeTurf is the answer. Premium artificial grass systems engineered specifically for South African conditions — installed by experts who take pride in every edge, every join, every blade.</p>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <ul class="pain-list">
+        <li class="pain-item">
+          <span class="pain-icon">💧</span>
+          <span class="pain-text">Water bills that spike every summer — and still brown patches with nothing to show for it</span>
+        </li>
+        <li class="pain-item">
+          <span class="pain-icon">⚡</span>
+          <span class="pain-text">Load-shedding killing your irrigation schedule every other day without warning</span>
+        </li>
+        <li class="pain-item">
+          <span class="pain-icon">🌡️</span>
+          <span class="pain-text">Harsh UV and highveld heat destroying natural grass season after season</span>
+        </li>
+        <li class="pain-item">
+          <span class="pain-icon">🏡</span>
+          <span class="pain-text">Spending every Saturday mowing instead of living — and it still never looks right</span>
+        </li>
+        <li class="pain-item">
+          <span class="pain-icon">📉</span>
+          <span class="pain-text">Curb appeal that drags your property value down, not up</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="solutions">
+  <div class="services-header">
+    <div class="reveal">
+      <div class="section-eyebrow">
+        <div class="eyebrow-line" style="background:var(--lime)"></div>
+        <span class="eyebrow-text">Solutions</span>
+      </div>
+      <h2 class="services-headline">Built for <em>Every Space</em></h2>
+    </div>
+    <p class="services-intro reveal reveal-delay-2">All systems include professional installation. Every job is assessed, quoted, and delivered by our own teams — never subcontracted.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-badge popular">Most Popular</span>
+      <span class="service-icon">🏡</span>
+      <h3 class="service-title">Residential Lawns</h3>
+      <p class="service-desc">Perfect for homeowners who want an immaculate garden year-round — rain or drought. Realistic blade systems that feel as good as they look, every single day.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-badge">Estates & HOAs</span>
+      <span class="service-icon">🏢</span>
+      <h3 class="service-title">Estates & Body Corporates</h3>
+      <p class="service-desc">Communal areas that look world-class without the maintenance schedule. PrimeTurf keeps estates at show-day standard — every single day of the year.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-badge">Sport & Education</span>
+      <span class="service-icon">⚽</span>
+      <h3 class="service-title">Sport & Schools</h3>
+      <p class="service-desc">FIFA-grade sport turf for schools, clubs, and multi-use facilities. Heavy foot traffic. Zero recovery time. Game-ready every Monday morning.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-badge premium">Premium Tier</span>
+      <span class="service-icon">⛳</span>
+      <h3 class="service-title">Putting Greens</h3>
+      <p class="service-desc">Custom golf putting greens for residential or commercial spaces. Tournament-level roll. Installed by specialists who know the game inside and out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header reveal">
+    <div class="section-eyebrow" style="justify-content:center">
+      <div class="eyebrow-line-dark"></div>
+      <span class="eyebrow-text-dark">How It Works</span>
+      <div class="eyebrow-line-dark"></div>
+    </div>
+    <h2 class="process-headline">From <em>First Call</em> to Perfect Lawn</h2>
+    <p class="process-sub">Four steps. No surprises. Usually done within 48 hours of sign-off.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Free Consultation</h3>
+      <p class="step-desc">We assess your space, understand your lifestyle, and recommend the exact system for your needs. No hard sell.</p>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Custom Quote</h3>
+      <p class="step-desc">Detailed, transparent pricing — materials, installation, and aftercare all included. No hidden costs. No surprises.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Expert Install</h3>
+      <p class="step-desc">Our teams handle everything — ground prep, precision laying, seamless edging. Typically completed within 48 hours.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Lifetime Support</h3>
+      <p class="step-desc">We back every install with real aftercare. Questions, warranty claims, or touch-ups — we answer, we show up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-header">
+    <div class="reveal">
+      <div class="section-eyebrow">
+        <div class="eyebrow-line-dark"></div>
+        <span class="eyebrow-text-dark">Why PrimeTurf</span>
+      </div>
+      <h2 class="why-headline">The Reasons We <em>Win</em> Every Time</h2>
+    </div>
+    <p class="why-intro reveal reveal-delay-1">We'll tell you honestly if natural grass suits you better. Our referral business depends on clients who trust us — not on a single sale.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🎯</span>
+      <h3 class="why-title">SA-Engineered Product</h3>
+      <p class="why-text">Every system we carry is tested for Gauteng's UV intensity, heat swings, and high-rainfall summers. We reject what others sell.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <span class="why-icon">🛠️</span>
+      <h3 class="why-title">Installation Standards</h3>
+      <p class="why-text">Proper ground prep, crisp edges, invisible joins. The install makes or breaks the final look. Ours always shows.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <span class="why-icon">🤝</span>
+      <h3 class="why-title">Honest Expertise</h3>
+      <p class="why-text">We'll tell you if natural grass suits you better. Our referral business depends on clients who trust us — not on a single sale.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <span class="why-icon">💧</span>
+      <h3 class="why-title">Zero Water Needed</h3>
+      <p class="why-text">No irrigation. No borehole. No water bill. PrimeTurf stays perfect through every Stage 4 restriction Rand Water throws at Gauteng.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <span class="why-icon">📈</span>
+      <h3 class="why-title">Property Value Add</h3>
+      <p class="why-text">A flawless lawn adds measurable curb appeal and property value. This is an investment — not a cost. It pays back every single day.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <span class="why-icon">🌿</span>
+      <h3 class="why-title">Eco-Responsible Choice</h3>
+      <p class="why-text">Zero pesticides. Zero fertiliser. Zero water. In a water-scarce country, PrimeTurf is the sustainable luxury choice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="reveal">
+    <p class="testimonial-quote">We had a dead, patchy lawn that was an embarrassment. PrimeTurf transformed it in two days. Our neighbours have been asking about it ever since — <em>and we haven't touched it since the install.</em></p>
+    <p class="testimonial-author">Homeowner · Waterkloof Ridge, Pretoria</p>
+    <div class="testimonial-warranty">
+      <div class="warranty-num">10yr</div>
+      <div>
+        <div class="warranty-label">Product</div>
+        <div class="warranty-label">Warranty</div>
+      </div>
+      <div style="width:1px;height:40px;background:rgba(255,255,255,0.1);margin:0 8px"></div>
+      <div>
+        <div class="warranty-label" style="color:var(--lime)">Guaranteed</div>
+        <div class="warranty-label">Aftercare</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <div class="reveal">
+      <h2 class="cta-headline">Ready to Make Your<br><em>Neighbour Jealous?</em></h2>
+      <p class="cta-sub">Free, no-pressure quote. Gauteng-wide service. Usually installed within 48 hours.</p>
+    </div>
+    <div class="cta-actions reveal reveal-delay-2">
+      <a href="mailto:info@primeturf.co.za" class="btn-dark">Free Quote →</a>
+      <a href="https://wa.me/27000000000" class="btn-wa">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">PrimeTurf</div>
+      <div class="footer-tagline">Prime Lawns. Zero Stress. · South Africa</div>
+      <div class="footer-contact">
+        <a href="tel:+27000000000" class="footer-contact-item">📞 +27 XX XXX XXXX</a>
+        <a href="https://wa.me/27000000000" class="footer-contact-item">💬 WhatsApp Us</a>
+        <a href="https://primeturf.co.za" class="footer-contact-item">🌐 primeturf.co.za</a>
+        <a href="https://instagram.com/primeturf" class="footer-contact-item">📸 @primeturf</a>
+        <span class="footer-contact-item">📍 Gauteng · Nationwide</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links-list">
+        <li><a href="#solutions">Residential Lawns</a></li>
+        <li><a href="#solutions">Estates & HOAs</a></li>
+        <li><a href="#solutions">Sport & Schools</a></li>
+        <li><a href="#solutions">Putting Greens</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links-list">
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#why">Why PrimeTurf</a></li>
+        <li><a href="#contact">Get a Quote</a></li>
+        <li><a href="https://primeturf.co.za">Website</a></li>
+      </ul>
+      <div style="margin-top:28px">
+        <div class="footer-col-title">Scan for Free Quote</div>
+        <!-- QR Placeholder -->
+        <div style="width:72px;height:72px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center">
+          <span style="font-size:28px">▦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 PrimeTurf South Africa · Stefan van Eeden · All Rights Reserved</span>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a, button, .service-card, .why-card, .step').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    ring.style.width = '52px';
+    ring.style.height = '52px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px';
+    cursor.style.height = '10px';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+  });
+});
+
+// NAV SCROLL
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// REVEAL ON SCROLL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
