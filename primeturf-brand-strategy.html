@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrimeTurf — Brand Strategy & Positioning · "Premium Turf. Perfect Lawns."</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Barlow:wght@300;400;500&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green-deep:   #0D2B1A;
+    --green-turf:   #1A4D2E;
+    --green-mid:    #2E6B42;
+    --green-bright: #3D8B50;
+    --lime-gold:    #A8C44A;
+    --gold:         #D4AF37;
+    --cream:        #F4F1E8;
+    --linen:        #EDE9DC;
+    --warm-white:   #FAFAF5;
+    --charcoal:     #1C1C1C;
+    --mist:         #C8C5B8;
+    --text-body:    #2A2A2A;
+    --text-light:   #5A5A5A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    background: var(--warm-white);
+    color: var(--text-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--green-deep);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-grass-texture {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--lime-gold) 0px, var(--lime-gold) 2px,
+      var(--green-bright) 2px, var(--green-bright) 6px,
+      var(--lime-gold) 6px, var(--lime-gold) 8px,
+      var(--green-turf) 8px, var(--green-turf) 12px
+    );
+    opacity: 0.6;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 72px 40px 64px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .header-wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--lime-gold);
+    margin-bottom: 28px;
+    opacity: 0.9;
+  }
+
+  .header-logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 32px;
+  }
+
+  .logo-prime {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(52px, 8vw, 88px);
+    color: var(--warm-white);
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .logo-turf {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 8vw, 88px);
+    color: var(--lime-gold);
+    letter-spacing: -0.01em;
+    line-height: 1;
+    font-style: italic;
+  }
+
+  .header-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 28px;
+    opacity: 0.6;
+  }
+
+  .header-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .header-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mist);
+    opacity: 0.7;
+    margin-bottom: 48px;
+  }
+
+  .header-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(168,196,74,0.25);
+    padding: 14px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .header-meta span { color: var(--lime-gold); }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--green-deep);
+    border-bottom: 1px solid rgba(168,196,74,0.15);
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 52px;
+  }
+
+  .nav-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime-gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--lime-gold); }
+
+  /* ── HERO PULL QUOTE ── */
+  .hero-quote {
+    background: var(--green-turf);
+    color: var(--cream);
+    text-align: center;
+    padding: 64px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-quote::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.012) 40px,
+      rgba(255,255,255,0.012) 80px
+    );
+  }
+
+  .hero-quote-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+
+  .hero-quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 400;
+    line-height: 1.35;
+    margin-bottom: 20px;
+  }
+
+  .hero-quote-text em {
+    color: var(--lime-gold);
+    font-style: italic;
+  }
+
+  .hero-quote-attr {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--lime-gold);
+    opacity: 0.8;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── SECTION ── */
+  .section { padding: 80px 0; border-bottom: 1px solid var(--linen); }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .section-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    background: rgba(46,107,66,0.08);
+    padding: 6px 14px;
+    border-left: 2px solid var(--green-bright);
+  }
+
+  .section-title-line {
+    flex: 1;
+    height: 1px;
+    background: var(--linen);
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+  }
+
+  .section-heading em {
+    font-style: italic;
+    color: var(--green-mid);
+  }
+
+  .section-subheading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 36px;
+  }
+
+  /* ── TAGLINE BLOCK ── */
+  .tagline-primary {
+    background: var(--green-deep);
+    color: var(--warm-white);
+    padding: 48px 48px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tagline-primary::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(168,196,74,0.15);
+    border-radius: 50%;
+  }
+
+  .tagline-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--lime-gold);
+    margin-bottom: 16px;
+  }
+
+  .tagline-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .tagline-note {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--mist);
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  /* ── SECONDARY TAGLINES ── */
+  .tagline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .tagline-card {
+    border: 1px solid var(--linen);
+    padding: 24px 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .tagline-card:hover {
+    border-color: var(--lime-gold);
+    transform: translateY(-2px);
+  }
+
+  .tagline-card-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--green-deep);
+    line-height: 1.4;
+  }
+
+  /* ── VALUE PROP ── */
+  .value-prop {
+    background: var(--linen);
+    padding: 40px 44px;
+    margin-bottom: 36px;
+    border-left: 3px solid var(--lime-gold);
+  }
+
+  .value-prop-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 14px;
+  }
+
+  .value-prop-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.5vw, 21px);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--green-deep);
+  }
+
+  /* ── WHAT THIS MEANS ── */
+  .means-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .means-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--linen);
+  }
+
+  .means-item:last-child { border-bottom: none; }
+
+  .means-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--green-deep);
+    color: var(--lime-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  .means-text {
+    font-size: 15px;
+    color: var(--text-body);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .means-text strong {
+    font-weight: 500;
+    color: var(--green-deep);
+  }
+
+  /* ── PILLARS ── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 8px;
+  }
+
+  .pillar {
+    background: var(--warm-white);
+    border: 1px solid var(--linen);
+    padding: 36px 36px;
+    position: relative;
+    transition: background 0.25s;
+  }
+
+  .pillar:hover {
+    background: var(--green-deep);
+  }
+
+  .pillar:hover .pillar-number { color: rgba(168,196,74,0.4); }
+  .pillar:hover .pillar-title { color: var(--cream); }
+  .pillar:hover .pillar-body { color: var(--mist); }
+
+  .pillar-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--linen);
+    line-height: 1;
+    margin-bottom: 4px;
+    transition: color 0.25s;
+  }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--green-deep);
+    margin-bottom: 12px;
+    line-height: 1.2;
+    transition: color 0.25s;
+  }
+
+  .pillar-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.65;
+    transition: color 0.25s;
+  }
+
+  /* ── POSITIONING TABLE ── */
+  .position-table-wrap {
+    overflow-x: auto;
+    margin: 8px 0 40px;
+  }
+
+  .position-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .position-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--green-deep);
+    padding: 14px 18px;
+    text-align: left;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .position-table td {
+    padding: 16px 18px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--linen);
+    border-right: 1px solid var(--linen);
+    line-height: 1.5;
+    font-weight: 300;
+    color: var(--text-body);
+  }
+
+  .position-table tr:last-child td {
+    background: var(--green-deep);
+    color: var(--cream);
+    font-weight: 400;
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .position-table tr:last-child td:first-child {
+    color: var(--lime-gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .position-table tr:last-child td:last-child {
+    color: var(--lime-gold);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .position-table tr:nth-child(even):not(:last-child) td {
+    background: rgba(237,233,220,0.4);
+  }
+
+  /* ── BLUE OCEAN ── */
+  .blue-ocean {
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-turf) 100%);
+    color: var(--cream);
+    padding: 44px 48px;
+    margin-top: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blue-ocean::before {
+    content: '"';
+    position: absolute;
+    right: 32px; top: -10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 160px;
+    color: rgba(168,196,74,0.1);
+    line-height: 1;
+  }
+
+  .blue-ocean-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--lime-gold);
+    margin-bottom: 16px;
+  }
+
+  .blue-ocean-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.8vw, 26px);
+    font-weight: 400;
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .blue-ocean-text em { color: var(--lime-gold); font-style: italic; }
+
+  /* ── MESSAGING ── */
+  .messaging-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .message-block {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--linen);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .message-block:last-child { border-bottom: none; }
+
+  .message-context {
+    padding-top: 4px;
+  }
+
+  .message-where {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    margin-bottom: 6px;
+  }
+
+  .message-channel {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .message-hero {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+    color: var(--green-deep);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .message-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.65;
+  }
+
+  .message-cta {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    text-decoration: none;
+    border-bottom: 1px solid var(--lime-gold);
+    padding-bottom: 2px;
+  }
+
+  /* ── VISUAL IDENTITY ── */
+  .palette-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+    height: 90px;
+  }
+
+  .palette-swatch {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8px 12px;
+    position: relative;
+  }
+
+  .palette-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .palette-hex {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+  }
+
+  .type-specimens {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+
+  .type-specimen {
+    border: 1px solid var(--linen);
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .type-meta {}
+
+  .type-role {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    margin-bottom: 4px;
+  }
+
+  .type-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .type-sample-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--green-deep);
+    line-height: 1.1;
+  }
+
+  .type-sample-body {
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text-body);
+    line-height: 1.6;
+  }
+
+  .type-sample-condensed {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+  }
+
+  /* ── IMAGERY GRID ── */
+  .imagery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .imagery-card {
+    background: var(--linen);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+
+  .imagery-card:hover { background: var(--green-deep); }
+  .imagery-card:hover .imagery-title { color: var(--lime-gold); }
+  .imagery-card:hover .imagery-desc { color: var(--mist); }
+
+  .imagery-icon { font-size: 24px; margin-bottom: 12px; }
+
+  .imagery-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+
+  .imagery-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.6;
+    transition: color 0.2s;
+  }
+
+  /* ── DIFFERENTIATORS ── */
+  .diff-section {
+    background: var(--linen);
+    padding: 80px 0;
+  }
+
+  .diff-inner { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .diff-card {
+    background: var(--warm-white);
+    padding: 36px 36px;
+    border-top: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .diff-card:hover { border-color: var(--lime-gold); }
+
+  .diff-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    margin-bottom: 12px;
+  }
+
+  .diff-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--green-deep);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .diff-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--green-deep);
+    color: var(--cream);
+    text-align: center;
+    padding: 64px 40px;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  .footer-logo em { color: var(--lime-gold); font-style: italic; }
+
+  .footer-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 32px;
+  }
+
+  .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(168,196,74,0.3);
+    margin: 0 auto 28px;
+  }
+
+  .footer-meta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    opacity: 0.5;
+    line-height: 2;
+  }
+
+  /* ── UTILITIES ── */
+  .gold-line {
+    width: 40px;
+    height: 2px;
+    background: var(--lime-gold);
+    margin-bottom: 24px;
+  }
+
+  .lead {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-light);
+    font-weight: 300;
+    max-width: 640px;
+    margin-bottom: 36px;
+  }
+
+  p { margin-bottom: 18px; }
+
+  @media (max-width: 680px) {
+    .header-inner { padding: 48px 24px 40px; }
+    .main { padding: 0 24px; }
+    .tagline-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .message-block { grid-template-columns: 1fr; gap: 8px; }
+    .imagery-grid { grid-template-columns: 1fr 1fr; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .tagline-primary { padding: 32px 28px; }
+    .value-prop { padding: 28px 28px; }
+    .blue-ocean { padding: 32px 28px; }
+    .type-specimen { grid-template-columns: 1fr; }
+    .position-table { font-size: 12px; }
+    .position-table th, .position-table td { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-wordmark">PrimeTurf South Africa · Brand Strategy 2026</div>
+    <div class="header-logo-mark">
+      <span class="logo-prime">Prime</span><span class="logo-turf">Turf</span>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-tagline">"Premium Turf. Perfect Lawns."</div>
+    <div class="header-sub">A complete brand identity & positioning framework for PrimeTurf South Africa</div>
+    <div class="header-meta">
+      <span>Gauteng</span>
+      ·
+      <span style="color:var(--mist)">National Expansion</span>
+      ·
+      <span>2026 Strategy Document</span>
+    </div>
+  </div>
+  <div class="header-grass-texture"></div>
+</header>
+
+<!-- ══ STICKY NAV ══ -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">PrimeTurf</a>
+    <ul class="nav-links">
+      <li><a href="#tagline">Tagline</a></li>
+      <li><a href="#pillars">Pillars</a></li>
+      <li><a href="#positioning">Positioning</a></li>
+      <li><a href="#messaging">Messaging</a></li>
+      <li><a href="#visual">Visual Identity</a></li>
+      <li><a href="#differentiators">Why PrimeTurf</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HERO QUOTE ══ -->
+<div class="hero-quote">
+  <div class="hero-quote-inner">
+    <div class="hero-quote-text">
+      "In a country with water restrictions, load-shedding, and<br>
+      rising maintenance costs — <em>perfect is a choice.</em>"
+    </div>
+    <div class="hero-quote-attr">PrimeTurf · The Smart Lawn</div>
+  </div>
+</div>
+
+<!-- ══ MAIN CONTENT ══ -->
+<main class="main">
+
+  <!-- 01 TAGLINE & VALUE PROP -->
+  <section class="section" id="tagline">
+    <div class="section-label">
+      <div class="section-number">01 Tagline &amp; Value Proposition</div>
+      <div class="section-title-line"></div>
+    </div>
+
+    <h2 class="section-heading">The Words That <em>Define PrimeTurf</em></h2>
+    <div class="section-subheading">Primary · Supporting · Philosophy · Value Proposition</div>
+
+    <!-- PRIMARY TAGLINE -->
+    <div class="tagline-primary">
+      <div class="tagline-label">Primary Tagline · PrimeTurf</div>
+      <div class="tagline-text">"Premium Turf. Perfect Lawns."</div>
+      <div class="tagline-note">
+        Clean, confident, and benefit-first. The moment anyone hears or sees this line, they know exactly what PrimeTurf does and what they'll get. It positions the brand at the top tier before a single product is even discussed. No clever wordplay — just a direct promise of quality and outcome.
+      </div>
+    </div>
+
+    <!-- SECONDARY TAGLINES -->
+    <div class="tagline-grid">
+      <div class="tagline-card">
+        <div class="tagline-label" style="font-family:'Barlow Condensed';font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--green-bright);margin-bottom:10px;">No Maintenance</div>
+        <div class="tagline-card-text">"No Mow. No Water. Prime Results."</div>
+      </div>
+      <div class="tagline-card">
+        <div class="tagline-label" style="font-family:'Barlow Condensed';font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--green-bright);margin-bottom:10px;">Experience</div>
+        <div class="tagline-card-text">"The Ultimate Lawn Experience."</div>
+      </div>
+      <div class="tagline-card">
+        <div class="tagline-label" style="font-family:'Barlow Condensed';font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--green-bright);margin-bottom:10px;">Built To Last</div>
+        <div class="tagline-card-text">"Built for Perfection. Designed for Life."</div>
+      </div>
+      <div class="tagline-card">
+        <div class="tagline-label" style="font-family:'Barlow Condensed';font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--green-bright);margin-bottom:10px;">Brand Philosophy</div>
+        <div class="tagline-card-text">"PrimeTurf — Where Excellence Grows."</div>
+      </div>
+    </div>
+
+    <!-- VALUE PROP -->
+    <div class="value-prop">
+      <div class="value-prop-label">Value Proposition</div>
+      <div class="value-prop-text">
+        PrimeTurf delivers <strong>premium artificial and hybrid turf solutions</strong> that transform any space into a flawless, low-maintenance green oasis. We combine world-class materials, expert installation, and honest advice to give homeowners, businesses, schools, and sports facilities the perfect lawn — without the endless hassle of natural grass.
+      </div>
+    </div>
+
+    <p class="lead">In a country with water restrictions, load-shedding, and high maintenance costs, PrimeTurf offers the smart, luxurious, and sustainable choice.</p>
+
+    <h3 style="font-family:'Barlow Condensed';font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--green-mid);margin-bottom:20px;">What This Means In Practice</h3>
+
+    <ul class="means-list">
+      <li class="means-item">
+        <div class="means-icon">◆</div>
+        <div class="means-text"><strong>Only top-tier turf systems</strong> — realistic look, extreme durability, built for South African conditions (UV, heat, water scarcity).</div>
+      </li>
+      <li class="means-item">
+        <div class="means-icon">◆</div>
+        <div class="means-text"><strong>Expert consultation & site-specific recommendations</strong> — we don't push one product. We find what's right for your space, your budget, your life.</div>
+      </li>
+      <li class="means-item">
+        <div class="means-icon">◆</div>
+        <div class="means-text"><strong>Flawless installation by experienced teams</strong> — proper ground preparation, precision finishing. The install makes or breaks the final look.</div>
+      </li>
+      <li class="means-item">
+        <div class="means-icon">◆</div>
+        <div class="means-text"><strong>Aftercare support & warranty you can rely on</strong> — not the fine-print kind. Real, accessible support after the job is done.</div>
+      </li>
+      <li class="means-item">
+        <div class="means-icon">◆</div>
+        <div class="means-text"><strong>Beautiful results that last years</strong> — minimal effort from you, maximum pride every time you look at your space.</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 02 BRAND PILLARS -->
+  <section class="section" id="pillars">
+    <div class="section-label">
+      <div class="section-number">02 Brand Pillars</div>
+      <div class="section-title-line"></div>
+    </div>
+
+    <h2 class="section-heading">Four Pillars That <em>Hold PrimeTurf's Story</em></h2>
+    <div class="section-subheading">The non-negotiable principles behind every recommendation, every installation, every interaction</div>
+
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-number">I</div>
+        <div class="pillar-title">Premium Quality</div>
+        <div class="pillar-body">We don't do average. Every blade, every backing, every infill material is selected for realism, strength, and longevity in South African conditions. If it doesn't meet our standard, it doesn't carry our name.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">II</div>
+        <div class="pillar-title">Effortless Perfection</div>
+        <div class="pillar-body">No mowing. No watering. No fertilising. No brown patches in July. Just a consistently perfect lawn so you can actually enjoy your outdoor space — instead of spending every weekend maintaining it.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">III</div>
+        <div class="pillar-title">Honest Expertise</div>
+        <div class="pillar-body">Transparent advice. No hard sell. No upselling product that doesn't suit your space. We help you choose the right solution for your specific needs, budget, and lifestyle — and we'll tell you honestly if something isn't right for you.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">IV</div>
+        <div class="pillar-title">Lasting Value</div>
+        <div class="pillar-body">Premium products plus professional installation equals a lawn that looks incredible for years and adds measurable value to your property. This isn't a cost — it's an investment that pays back every single day.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 COMPETITIVE POSITIONING -->
+  <section class="section" id="positioning">
+    <div class="section-label">
+      <div class="section-number">03 Competitive Positioning</div>
+      <div class="section-title-line"></div>
+    </div>
+
+    <h2 class="section-heading">Why PrimeTurf <em>Owns the Premium Space</em></h2>
+    <div class="section-subheading">The artificial turf market in Gauteng has many players. Most compete on price. PrimeTurf wins on trust, quality, and results.</div>
+
+    <div class="gold-line"></div>
+
+    <div class="position-table-wrap">
+      <table class="position-table">
+        <thead>
+          <tr>
+            <th>Competitor Type</th>
+            <th>Their Promise</th>
+            <th>Their Gap</th>
+            <th>PrimeTurf Advantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cheap Import Suppliers</strong></td>
+            <td>Lowest price, immediate availability</td>
+            <td>Poor realism, fast UV fading, weak backing — looks bad within 18 months</td>
+            <td>Superior materials engineered for SA conditions + professional finish that holds</td>
+          </tr>
+          <tr>
+            <td><strong>Big Retail Chains</strong><br><span style="font-size:12px;color:var(--mist)">(Builders, Makro)</span></td>
+            <td>Convenience, familiar brand, variety of options</td>
+            <td>Generic shelf advice, average-grade product, zero follow-up once sold</td>
+            <td>Expert consultation + premium system selection + installation accountability</td>
+          </tr>
+          <tr>
+            <td><strong>Small Local Installers</strong></td>
+            <td>Personal service, local presence</td>
+            <td>Limited product range, variable quality, no warranty confidence</td>
+            <td>National-grade product range + consistent installation standards + real aftercare</td>
+          </tr>
+          <tr>
+            <td><strong>Natural Grass Contractors</strong></td>
+            <td>"Real grass" — the authentic look</td>
+            <td>Ongoing water costs, fertiliser, mowing, brown patches, water restrictions</td>
+            <td>A lawn that looks better year-round, uses zero water, and costs less to maintain</td>
+          </tr>
+          <tr>
+            <td><strong>PrimeTurf</strong></td>
+            <td><strong>Premium. Perfect. Effortless.</strong></td>
+            <td>—</td>
+            <td><em>The trusted name for flawless lawns in South Africa</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="blue-ocean">
+      <div class="blue-ocean-label">The Blue Ocean Statement</div>
+      <div class="blue-ocean-text">
+        PrimeTurf owns the <em>premium, trustworthy, results-driven</em> segment — the clear choice for homeowners, estate managers, schools, and sport facility operators who want their lawn to look like a luxury golf course or five-star estate, <em>without the ongoing headache</em> of natural grass. No competitor currently occupies this space with authority. This is PrimeTurf's uncontested territory.
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 KEY MESSAGING -->
+  <section class="section" id="messaging">
+    <div class="section-label">
+      <div class="section-number">04 Key Messaging</div>
+      <div class="section-title-line"></div>
+    </div>
+
+    <h2 class="section-heading">Words for Every <em>Touchpoint & Channel</em></h2>
+    <div class="section-subheading">Homepage · About · Services · Social · Sales — consistent voice, adapted register</div>
+
+    <div class="messaging-grid">
+
+      <div class="message-block">
+        <div class="message-context">
+          <div class="message-where">Homepage Hero</div>
+          <div class="message-channel">Above the fold · First impression</div>
+        </div>
+        <div>
+          <div class="message-hero">"Your lawn should be the best thing about your home. Let's make it that."</div>
+          <div class="message-body">Subheading: PrimeTurf installs premium artificial turf solutions across Gauteng — for homeowners, estates, schools, and sport facilities who demand a lawn that looks immaculate 365 days a year, without the water bill to match.</div>
+          <a href="#" class="message-cta">Get Your Free Quote →</a>
+        </div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-context">
+          <div class="message-where">About Us</div>
+          <div class="message-channel">Opening line · Brand story</div>
+        </div>
+        <div>
+          <div class="message-hero">"We started PrimeTurf because we were tired of the compromise."</div>
+          <div class="message-body">Either you had a beautiful lawn that cost a fortune in water and time — or you had artificial grass that looked fake after a season. PrimeTurf exists in the space where premium product meets expert installation. No shortcuts. No cheap imports. Just flawless lawns that last.</div>
+        </div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-context">
+          <div class="message-where">Residential</div>
+          <div class="message-channel">Homeowner · Property owner</div>
+        </div>
+        <div>
+          <div class="message-hero">"Your Saturday belongs to you. Not your lawn."</div>
+          <div class="message-body">We install premium artificial turf that looks like a golf course fairway — and stays that way, whether it's July or February, whether the rains come or not. No more Saturday mornings with the lawnmower. No more brown patches under the borehole ban.</div>
+        </div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-context">
+          <div class="message-where">Estates & HOAs</div>
+          <div class="message-channel">Body corporate · Estate manager</div>
+        </div>
+        <div>
+          <div class="message-hero">"The aesthetic that makes your estate the one people want to live in."</div>
+          <div class="message-body">First impressions are everything in residential estates. PrimeTurf delivers consistently immaculate communal lawns — no irrigation costs, no maintenance schedule, no seasonal variation. The luxury estate standard, year-round.</div>
+        </div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-context">
+          <div class="message-where">Schools & Sport</div>
+          <div class="message-channel">Institutions · Sports clubs</div>
+        </div>
+        <div>
+          <div class="message-hero">"A playing surface built for performance. And for looking the part."</div>
+          <div class="message-body">PrimeTurf installs sport-grade artificial turf for schools, sports clubs, and multi-use facilities. Heavy use, zero recovery time, consistent performance in every season. Your field ready Monday morning, every Monday morning.</div>
+        </div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-context">
+          <div class="message-where">Commercial</div>
+          <div class="message-channel">Office parks · Retail · Hospitality</div>
+        </div>
+        <div>
+          <div class="message-hero">"Because the outside of your building is part of your brand."</div>
+          <div class="message-body">Clients, guests, and staff form impressions the moment they arrive. PrimeTurf transforms commercial outdoor spaces into polished, maintenance-free environments that reinforce your brand promise every single day.</div>
+        </div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-context">
+          <div class="message-where">Call To Action</div>
+          <div class="message-channel">Across all channels · Consistent</div>
+        </div>
+        <div>
+          <div class="message-hero">"Get Your Free Quote"</div>
+          <div class="message-body">Clear, low-friction, no pressure. Replaces vague CTAs like "Contact Us" or "Learn More." Every PrimeTurf touchpoint should invite the next step with confidence — because the product and the quote will speak for themselves.</div>
+          <a href="#" class="message-cta">Get Your Free Quote →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 05 VISUAL IDENTITY -->
+  <section class="section" id="visual">
+    <div class="section-label">
+      <div class="section-number">05 Visual Identity</div>
+      <div class="section-title-line"></div>
+    </div>
+
+    <h2 class="section-heading">Colour, Type <em>&amp; Imagery Direction</em></h2>
+    <div class="section-subheading">Every visual decision should reinforce: premium, natural, trusted, South African</div>
+
+    <!-- PALETTE -->
+    <h3 style="font-family:'Barlow Condensed';font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--green-mid);margin-bottom:20px;">The Palette — Green &amp; Gold</h3>
+
+    <div class="palette-row">
+      <div class="palette-swatch" style="background:#0D2B1A;">
+        <div class="palette-name" style="color:rgba(244,241,232,0.7);">Deep Green</div>
+        <div class="palette-hex" style="color:rgba(244,241,232,0.5);">#0D2B1A</div>
+      </div>
+      <div class="palette-swatch" style="background:#1A4D2E;">
+        <div class="palette-name" style="color:rgba(244,241,232,0.7);">Turf Green</div>
+        <div class="palette-hex" style="color:rgba(244,241,232,0.5);">#1A4D2E</div>
+      </div>
+      <div class="palette-swatch" style="background:#2E6B42;">
+        <div class="palette-name" style="color:rgba(244,241,232,0.8);">Mid Green</div>
+        <div class="palette-hex" style="color:rgba(244,241,232,0.5);">#2E6B42</div>
+      </div>
+      <div class="palette-swatch" style="background:#A8C44A;">
+        <div class="palette-name" style="color:var(--green-deep);">Lime Gold</div>
+        <div class="palette-hex" style="color:rgba(13,43,26,0.6);">#A8C44A</div>
+      </div>
+      <div class="palette-swatch" style="background:#D4AF37;">
+        <div class="palette-name" style="color:var(--green-deep);">Gold</div>
+        <div class="palette-hex" style="color:rgba(13,43,26,0.6);">#D4AF37</div>
+      </div>
+      <div class="palette-swatch" style="background:#F4F1E8; border:1px solid var(--linen);">
+        <div class="palette-name" style="color:var(--text-light);">Cream</div>
+        <div class="palette-hex" style="color:var(--mist);">#F4F1E8</div>
+      </div>
+    </div>
+
+    <p class="lead" style="margin-bottom:36px;">Grounded in the deep greens of Gauteng's best-kept gardens, the gold of a July morning in the highveld, and the clean creams that say luxury without screaming it. Intentionally South African. Never tropical, never corporate.</p>
+
+    <!-- TYPOGRAPHY -->
+    <h3 style="font-family:'Barlow Condensed';font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--green-mid);margin-bottom:20px;">Typography</h3>
+
+    <div class="type-specimens">
+      <div class="type-specimen">
+        <div class="type-meta">
+          <div class="type-role">Display / Headlines</div>
+          <div class="type-name">Cormorant Garamond</div>
+        </div>
+        <div class="type-sample-display">Premium Turf.<br><em>Perfect Lawns.</em></div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">
+          <div class="type-role">Body / Interface</div>
+          <div class="type-name">Barlow Light / Regular</div>
+        </div>
+        <div class="type-sample-body">Clean, modern, and readable at any size. Approachable without being casual. It lets the Cormorant headlines breathe while doing the everyday work of communicating clearly.</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">
+          <div class="type-role">Labels / UI / Accents</div>
+          <div class="type-name">Barlow Condensed</div>
+        </div>
+        <div class="type-sample-condensed">GET YOUR FREE QUOTE · PREMIUM TURF · GAUTENG</div>
+      </div>
+    </div>
+
+    <!-- IMAGERY -->
+    <h3 style="font-family:'Barlow Condensed';font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--green-mid);margin-bottom:20px;">Imagery Direction</h3>
+
+    <div class="imagery-grid">
+      <div class="imagery-card">
+        <div class="imagery-icon">🌿</div>
+        <div class="imagery-title">The Close-Up Blade</div>
+        <div class="imagery-desc">Macro photography of individual blades — the texture, the depth, the realism. Show people what "premium" actually looks like at 10cm.</div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-icon">🏡</div>
+        <div class="imagery-title">The Perfect Home</div>
+        <div class="imagery-desc">Wide shots of immaculate Gauteng homes with PrimeTurf lawns. Golden hour light, clean edges, the before-and-after story told in a single frame.</div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-icon">👨‍👩‍👧</div>
+        <div class="imagery-title">Life on the Lawn</div>
+        <div class="imagery-desc">Families, kids, dogs, braais, bare feet. Real SA life lived on a perfect surface. Not a lifestyle photoshoot — a believable Saturday afternoon.</div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-icon">⚽</div>
+        <div class="imagery-title">Sport Grade</div>
+        <div class="imagery-desc">Clean sport surfaces — school fields, five-a-side pitches, putting greens. The professional look that no natural grass can sustain year-round.</div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-icon">🔧</div>
+        <div class="imagery-title">The Install</div>
+        <div class="imagery-desc">Professional teams, clean equipment, confident workmanship. Show the craft behind the result — it builds trust before the quote is even given.</div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-icon">📐</div>
+        <div class="imagery-title">Edge & Detail</div>
+        <div class="imagery-desc">Crisp edging. Perfect joins. Seamless borders. The details that separate a PrimeTurf installation from every cheap alternative.</div>
+      </div>
+    </div>
+
+    <div class="value-prop" style="margin-top:0;">
+      <div class="value-prop-label">Photography Philosophy</div>
+      <div class="value-prop-text">Every image should make the viewer feel one thing: <em>"I want that."</em> Not "that's nice" — "I want that in my garden, at my school, at my office." If an image could be stock photography of any artificial grass company anywhere in the world, it doesn't belong on PrimeTurf's site.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 06 WHY PRIMETURF — FULL WIDTH SECTION -->
+<div class="diff-section" id="differentiators">
+  <div class="diff-inner">
+
+    <div class="section-label">
+      <div class="section-number">06 The PrimeTurf Difference</div>
+      <div class="section-title-line" style="background:var(--mist);opacity:.4;"></div>
+    </div>
+
+    <h2 class="section-heading" style="color:var(--green-deep);">Exactly Why <em>This Sets Us Apart</em></h2>
+    <div class="section-subheading">Six reasons the right client chooses PrimeTurf over every other option in the market</div>
+
+    <div class="diff-grid">
+
+      <div class="diff-card">
+        <div class="diff-tag">01 · Product</div>
+        <div class="diff-headline">We only carry turf we'd put in our own garden.</div>
+        <div class="diff-body">Not every product on the market survives Gauteng's UV intensity, temperature swings, and heavy pet or foot traffic. We've tested, trialled, and rejected dozens of systems so our clients don't have to learn the hard way. What we recommend, we stand behind completely.</div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-tag">02 · Installation</div>
+        <div class="diff-headline">The install is half the product. Ours shows.</div>
+        <div class="diff-body">Poor ground preparation, rushed joins, and sloppy edging can ruin the best turf on the market. Our installation teams are trained, experienced, and accountable. We treat the preparation phase with the same care as the final blade — because that's what makes the difference between "looks okay" and "looks incredible."</div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-tag">03 · Advice</div>
+        <div class="diff-headline">We'll talk you out of the wrong choice.</div>
+        <div class="diff-body">If the product you're eyeing isn't right for your space or usage, we'll tell you. If natural grass is actually a better fit for your specific situation, we'll say that too. Our business is built on trust and referrals — we can't afford to let a client feel misled six months after installation.</div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-tag">04 · Local Context</div>
+        <div class="diff-headline">Built for South Africa. Not imported from a brochure.</div>
+        <div class="diff-body">Water restrictions. Load-shedding affecting irrigation systems. High UV index. Heavy summer downpours. Our product and installation recommendations are shaped by South African conditions — not what works in a European climate. We know this market because we live in it.</div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-tag">05 · Aftercare</div>
+        <div class="diff-headline">We're reachable after the invoice is paid.</div>
+        <div class="diff-body">PrimeTurf backs every installation with real aftercare support. Questions about maintenance? Warranty query? A section that needs attention? We answer. We show up. This alone separates us from the majority of the market — because most competitors disappear once the job is done.</div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-tag">06 · ROI</div>
+        <div class="diff-headline">This lawn pays for itself. And then some.</div>
+        <div class="diff-body">No water bill. No lawnmower maintenance. No fertiliser. No gardening service for the lawn portion. No annual resodding of dead patches. The financial case for premium artificial turf in South Africa is strong — and it gets stronger every year water and electricity costs rise. PrimeTurf helps clients understand the full picture, not just the upfront cost.</div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="footer-logo">Prime<em>Turf</em></div>
+  <div class="footer-tagline">Premium Turf. Perfect Lawns.</div>
+  <div class="footer-divider"></div>
+  <div class="footer-meta">
+    PrimeTurf South Africa · Gauteng · National Expansion<br>
+    Brand Strategy 2026 · Confidential
+  </div>
+</footer>
+
+</body>
+</html>
