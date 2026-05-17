@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeTurf — Website Sitemap & Page Architecture · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-green: #0D2B1A;
+    --turf-green: #1A4D2E;
+    --mid-green: #2E6B42;
+    --lime-gold: #A8C44A;
+    --gold: #C8A832;
+    --cream: #F4F1E8;
+    --off-white: #FAFAF7;
+    --dark: #080F0A;
+    --text-dark: #1A1A1A;
+    --text-muted: #5A6B5E;
+    --border: rgba(13,43,26,0.1);
+    --border-gold: rgba(168,196,74,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Barlow',sans-serif; background:var(--off-white); color:var(--text-dark); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(8,15,10,0.97); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(168,196,74,0.15);
+    padding:0 48px; height:64px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:1.1rem; letter-spacing:0.12em; color:#fff; text-decoration:none; }
+  .nav-logo span { color:var(--lime-gold); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a { font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--lime-gold); }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; background:var(--dark);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:0 60px 80px; position:relative; overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 70% 60% at 65% 35%, rgba(46,107,66,0.16) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 15% 85%, rgba(168,196,74,0.07) 0%, transparent 55%),
+      linear-gradient(160deg, #080F0A 0%, #0D2B1A 55%, #080F0A 100%);
+  }
+  .hero-grid {
+    position:absolute; inset:0; opacity:0.035;
+    background-image:linear-gradient(rgba(168,196,74,1) 1px, transparent 1px),linear-gradient(90deg, rgba(168,196,74,1) 1px, transparent 1px);
+    background-size:60px 60px;
+  }
+  .hero-badge-row {
+    display:flex; gap:12px; flex-wrap:wrap;
+    margin-bottom:32px; position:relative;
+  }
+  .hero-badge {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.65rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+    padding:6px 14px; border:1px solid rgba(168,196,74,0.3);
+    color:var(--lime-gold); background:rgba(168,196,74,0.07);
+  }
+  .hero-tag {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.68rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--lime-gold); margin-bottom:20px; position:relative;
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-tag::before { content:''; display:block; width:32px; height:1px; background:var(--lime-gold); }
+  .hero-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(3rem,6.5vw,6rem); font-weight:300; line-height:1.05;
+    color:#fff; position:relative; margin-bottom:16px;
+  }
+  .hero-title em { font-style:italic; color:var(--lime-gold); }
+  .hero-sub {
+    font-size:0.92rem; font-weight:300; line-height:1.75;
+    color:rgba(255,255,255,0.45); max-width:560px; position:relative; margin-bottom:48px;
+  }
+  .hero-meta { display:flex; gap:48px; position:relative; }
+  .hero-meta-label { font-family:'Barlow Condensed',sans-serif; font-size:0.63rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.28); margin-bottom:4px; }
+  .hero-meta-value { font-size:0.85rem; font-weight:500; color:rgba(255,255,255,0.65); }
+  .hero-scroll {
+    position:absolute; right:60px; bottom:80px;
+    writing-mode:vertical-rl; font-family:'Barlow Condensed',sans-serif;
+    font-size:0.63rem; letter-spacing:0.2em; text-transform:uppercase;
+    color:rgba(255,255,255,0.18);
+    display:flex; align-items:center; gap:14px;
+  }
+  .hero-scroll::after { content:''; display:block; width:1px; height:60px; background:linear-gradient(to bottom,rgba(255,255,255,0.2),transparent); }
+
+  /* SECTION */
+  .section { padding:120px 60px; max-width:1200px; margin:0 auto; }
+  .section-full { padding:120px 60px; }
+  .section-number {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.65rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--lime-gold); margin-bottom:20px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .section-number::before { content:''; display:block; width:32px; height:1px; background:var(--lime-gold); }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,3.8vw,3.2rem); font-weight:300; line-height:1.15; color:var(--deep-green); margin-bottom:16px; }
+  .section-title em { font-style:italic; color:var(--mid-green); }
+  .section-desc { font-size:0.92rem; font-weight:300; line-height:1.8; color:var(--text-muted); max-width:540px; margin-bottom:64px; }
+  .divider { height:1px; background:var(--border); margin:0 60px; }
+  .divider-gold { height:1px; background:linear-gradient(to right,var(--lime-gold),transparent); margin:0 60px; opacity:0.35; }
+
+  /* SITEMAP TREE */
+  .sitemap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-bottom:64px; }
+  .sitemap-col { background:#fff; border:1px solid var(--border); padding:40px 32px; }
+  .sitemap-col.priority { border-top:3px solid var(--lime-gold); }
+  .sitemap-col-header {
+    display:flex; align-items:flex-start; gap:12px; margin-bottom:24px;
+  }
+  .sitemap-col-icon { font-size:1.2rem; flex-shrink:0; margin-top:2px; }
+  .sitemap-col-title {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.85rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--deep-green);
+  }
+  .sitemap-col-url { font-size:0.72rem; color:var(--text-muted); font-weight:300; margin-top:2px; }
+  .priority-badge {
+    display:inline-block; margin-left:auto;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.58rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    background:var(--lime-gold); color:var(--deep-green);
+    padding:3px 8px; flex-shrink:0;
+  }
+  .sitemap-pages { list-style:none; }
+  .sitemap-pages li {
+    font-size:0.82rem; font-weight:300; line-height:1.5; color:var(--text-muted);
+    padding:7px 0; border-bottom:1px solid rgba(13,43,26,0.06);
+    display:flex; align-items:flex-start; gap:10px;
+  }
+  .sitemap-pages li:last-child { border-bottom:none; }
+  .sitemap-pages li::before { content:'—'; color:var(--lime-gold); flex-shrink:0; font-size:0.7rem; margin-top:1px; }
+  .sitemap-pages .sub { padding-left:20px; font-size:0.78rem; color:#8a9e8f; }
+  .sitemap-pages .sub::before { content:'↳'; color:rgba(168,196,74,0.5); }
+
+  .sitemap-count {
+    background:var(--deep-green); padding:40px 48px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    margin-bottom:2px;
+  }
+  .count-item { padding:32px; background:rgba(255,255,255,0.03); text-align:center; }
+  .count-number { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--lime-gold); line-height:1; margin-bottom:8px; }
+  .count-label { font-family:'Barlow Condensed',sans-serif; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.35); }
+
+  /* PAGE BLUEPRINTS */
+  .pages-bg { background:var(--cream); padding:120px 60px; }
+  .page-blueprint { background:#fff; border:1px solid var(--border); margin-bottom:2px; }
+  .page-bp-header {
+    padding:32px 40px; display:flex; align-items:center; gap:20px;
+    border-bottom:1px solid var(--border); cursor:pointer;
+  }
+  .page-bp-icon { font-size:1.1rem; flex-shrink:0; }
+  .page-bp-name {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.95rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--deep-green); flex:1;
+  }
+  .page-bp-url { font-size:0.75rem; color:var(--text-muted); font-weight:300; flex-shrink:0; }
+  .page-bp-goal {
+    font-size:0.78rem; font-weight:300; line-height:1.6; color:var(--text-muted);
+    padding:16px 40px; background:rgba(168,196,74,0.05);
+    border-bottom:1px solid var(--border);
+    border-left:3px solid var(--lime-gold);
+  }
+  .page-bp-goal strong { color:var(--deep-green); font-weight:600; }
+  .page-bp-body { padding:32px 40px; }
+  .bp-sections { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:24px; }
+  .bp-section-item { }
+  .bp-section-label {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.63rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--lime-gold); margin-bottom:10px;
+  }
+  .bp-section-title {
+    font-size:0.85rem; font-weight:500; color:var(--deep-green); margin-bottom:6px;
+  }
+  .bp-section-desc {
+    font-size:0.8rem; font-weight:300; line-height:1.65; color:var(--text-muted);
+  }
+  .bp-tags { display:flex; gap:8px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+  .bp-tag {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.62rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+    padding:5px 12px; border:1px solid var(--border-gold); color:var(--mid-green);
+    background:rgba(168,196,74,0.07);
+  }
+
+  /* FEATURES */
+  .features-bg { background:var(--deep-green); padding:120px 60px; }
+  .features-bg .section-title { color:#fff; }
+  .features-bg .section-title em { color:var(--lime-gold); }
+  .features-bg .section-number { color:var(--lime-gold); }
+  .features-bg .section-desc { color:rgba(255,255,255,0.4); }
+
+  .feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-bottom:64px; }
+  .feature-card {
+    background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
+    padding:48px 40px; transition:background 0.3s, border-color 0.3s;
+  }
+  .feature-card:hover { background:rgba(168,196,74,0.07); border-color:rgba(168,196,74,0.25); }
+  .feature-icon { font-size:1.5rem; margin-bottom:20px; }
+  .feature-name {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.85rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--lime-gold); margin-bottom:12px;
+  }
+  .feature-desc { font-size:0.88rem; font-weight:300; line-height:1.75; color:rgba(255,255,255,0.5); }
+  .feature-detail { font-size:0.78rem; font-weight:300; line-height:1.65; color:rgba(255,255,255,0.3); margin-top:12px; }
+
+  /* FEATURE MATRIX TABLE */
+  .matrix-table { width:100%; border-collapse:collapse; }
+  .matrix-table thead tr { background:rgba(168,196,74,0.1); }
+  .matrix-table thead th {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.63rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--lime-gold); padding:16px 20px; text-align:left;
+  }
+  .matrix-table tbody tr { border-bottom:1px solid rgba(255,255,255,0.05); transition:background 0.15s; }
+  .matrix-table tbody tr:hover { background:rgba(255,255,255,0.03); }
+  .matrix-table td { padding:16px 20px; vertical-align:top; font-size:0.82rem; font-weight:300; color:rgba(255,255,255,0.55); line-height:1.4; }
+  .matrix-table td:first-child { font-weight:500; color:#fff; }
+  .phase-1 { color:var(--lime-gold) !important; font-weight:600 !important; }
+  .phase-2 { color:rgba(168,196,74,0.55) !important; }
+  .phase-3 { color:rgba(255,255,255,0.25) !important; }
+  .priority-high { background:rgba(168,196,74,0.12) !important; }
+
+  /* CONVERSION */
+  .conversion-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-bottom:48px; }
+  .conv-card { background:#fff; border:1px solid var(--border); padding:40px 36px; }
+  .conv-title {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--lime-gold); margin-bottom:16px;
+  }
+  .conv-headline {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.3rem; font-weight:400; color:var(--deep-green);
+    margin-bottom:12px; line-height:1.25;
+  }
+  .conv-body { font-size:0.85rem; font-weight:300; line-height:1.75; color:var(--text-muted); }
+  .conv-list { list-style:none; margin-top:16px; }
+  .conv-list li {
+    font-size:0.83rem; font-weight:300; color:var(--text-muted);
+    padding:8px 0; border-bottom:1px solid var(--border);
+    display:flex; align-items:flex-start; gap:10px; line-height:1.55;
+  }
+  .conv-list li:last-child { border-bottom:none; }
+  .conv-list li::before { content:'◆'; color:var(--lime-gold); font-size:0.45rem; flex-shrink:0; margin-top:5px; }
+
+  .quote-block {
+    background:var(--deep-green); padding:56px;
+    margin-bottom:48px; position:relative; overflow:hidden;
+  }
+  .quote-block::before {
+    content:'"'; position:absolute; top:-20px; left:40px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:14rem; color:rgba(168,196,74,0.05); line-height:1;
+  }
+  .quote-text { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; line-height:1.5; color:#fff; position:relative; margin-bottom:16px; }
+  .quote-text em { font-style:italic; color:var(--lime-gold); }
+  .quote-source { font-family:'Barlow Condensed',sans-serif; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.3); }
+
+  /* SEO */
+  .seo-bg { background:var(--cream); padding:120px 60px; }
+  .seo-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-bottom:48px; }
+  .seo-card { background:#fff; border:1px solid var(--border); padding:40px 36px; }
+  .seo-title { font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lime-gold); margin-bottom:16px; }
+  .seo-headline { font-size:0.92rem; font-weight:500; color:var(--deep-green); margin-bottom:12px; }
+  .keyword-tags { display:flex; gap:8px; flex-wrap:wrap; }
+  .keyword-tag {
+    font-size:0.75rem; font-weight:300; color:var(--text-muted);
+    border:1px solid var(--border); padding:5px 12px;
+    background:rgba(168,196,74,0.04);
+  }
+  .keyword-tag.hot { border-color:var(--lime-gold); color:var(--mid-green); background:rgba(168,196,74,0.08); }
+  .seo-body { font-size:0.85rem; font-weight:300; line-height:1.75; color:var(--text-muted); }
+
+  /* TECH */
+  .tech-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-bottom:48px; }
+  .tech-card { padding:48px 36px; border:1px solid var(--border); }
+  .tech-card.recommended { background:var(--deep-green); border-color:var(--turf-green); }
+  .tech-card.option-b { background:#fff; }
+  .tech-card.option-c { background:#fff; }
+  .tech-label { font-family:'Barlow Condensed',sans-serif; font-size:0.63rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--lime-gold); margin-bottom:12px; }
+  .tech-name { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; margin-bottom:8px; }
+  .tech-name.light { color:#fff; }
+  .tech-name.dark { color:var(--deep-green); }
+  .tech-tagline { font-size:0.8rem; font-weight:300; margin-bottom:24px; }
+  .tech-tagline.light { color:rgba(255,255,255,0.4); }
+  .tech-tagline.dark { color:var(--text-muted); }
+  .tech-list { list-style:none; }
+  .tech-list li { font-size:0.82rem; font-weight:300; line-height:1.5; padding:8px 0; border-bottom:1px solid; display:flex; gap:10px; }
+  .tech-list.light li { color:rgba(255,255,255,0.55); border-color:rgba(255,255,255,0.07); }
+  .tech-list.dark li { color:var(--text-muted); border-color:var(--border); }
+  .tech-list li:last-child { border-bottom:none; }
+  .tech-list li::before { content:'·'; color:var(--lime-gold); flex-shrink:0; font-size:1rem; line-height:1.3; }
+
+  .integrations-row { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+  .integration-card { background:#fff; border:1px solid var(--border); padding:32px; }
+  .int-name { font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--deep-green); margin-bottom:8px; }
+  .int-body { font-size:0.78rem; font-weight:300; line-height:1.65; color:var(--text-muted); }
+
+  /* FOOTER */
+  footer { background:var(--dark); border-top:1px solid rgba(168,196,74,0.12); padding:72px 60px 48px; display:grid; grid-template-columns:1fr auto; gap:48px; align-items:end; }
+  .footer-brand { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; color:#fff; margin-bottom:8px; }
+  .footer-tagline { font-family:'Barlow Condensed',sans-serif; font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--lime-gold); }
+  .footer-meta { font-size:0.78rem; font-weight:300; color:rgba(255,255,255,0.22); text-align:right; line-height:1.9; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  .hero-tag{animation:fadeUp 0.7s ease forwards;animation-delay:0.1s;opacity:0}
+  .hero-badge-row{animation:fadeUp 0.7s ease forwards;animation-delay:0.2s;opacity:0}
+  .hero-title{animation:fadeUp 0.8s ease forwards;animation-delay:0.3s;opacity:0}
+  .hero-sub{animation:fadeUp 0.8s ease forwards;animation-delay:0.45s;opacity:0}
+  .hero-meta{animation:fadeUp 0.8s ease forwards;animation-delay:0.6s;opacity:0}
+
+  @media(max-width:900px){
+    nav{padding:0 24px}
+    .nav-links{display:none}
+    .hero{padding:80px 28px 64px}
+    .hero-scroll{display:none}
+    .section,.section-full,.pages-bg,.features-bg,.seo-bg{padding:80px 28px}
+    .divider,.divider-gold{margin:0 28px}
+    .sitemap-grid{grid-template-columns:1fr}
+    .sitemap-count{grid-template-columns:repeat(2,1fr)}
+    .bp-sections{grid-template-columns:1fr}
+    .feature-grid{grid-template-columns:1fr}
+    .conversion-grid{grid-template-columns:1fr}
+    .seo-grid{grid-template-columns:1fr}
+    .tech-grid{grid-template-columns:1fr}
+    .integrations-row{grid-template-columns:repeat(2,1fr)}
+    footer{grid-template-columns:1fr}
+    .footer-meta{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">PRIME<span>TURF</span></a>
+  <ul class="nav-links">
+    <li><a href="#sitemap">Sitemap</a></li>
+    <li><a href="#pages">Page Detail</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#conversion">Conversion</a></li>
+    <li><a href="#seo">Local SEO</a></li>
+    <li><a href="#tech">Tech Stack</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Website Strategy · 2026</div>
+  <div class="hero-badge-row">
+    <span class="hero-badge">📱 Mobile-First</span>
+    <span class="hero-badge">💬 WhatsApp-Ready</span>
+    <span class="hero-badge">💳 PayFast Integrated</span>
+    <span class="hero-badge">📍 Gauteng Local SEO</span>
+    <span class="hero-badge">⚡ Quote-to-Close Funnel</span>
+  </div>
+  <h1 class="hero-title">Complete Sitemap &<br><em>Page Architecture</em></h1>
+  <p class="hero-sub">A high-converting, mobile-first, Gauteng-optimised website blueprint for PrimeTurf — built around WhatsApp lead capture, PayFast deposits, and a premium brand experience that turns browsers into buyers.</p>
+  <div class="hero-meta">
+    <div>
+      <div class="hero-meta-label">Pages</div>
+      <div class="hero-meta-value">42 Across 7 Sections</div>
+    </div>
+    <div>
+      <div class="hero-meta-label">Primary Market</div>
+      <div class="hero-meta-value">Gauteng & National SA</div>
+    </div>
+    <div>
+      <div class="hero-meta-label">Document</div>
+      <div class="hero-meta-value">Site Blueprint 2026</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- 01 SITEMAP -->
+<section id="sitemap">
+  <div class="section">
+    <div class="section-number">01 · Full Sitemap</div>
+    <h2 class="section-title">Complete Page <em>Hierarchy</em></h2>
+    <p class="section-desc">42 pages across 7 primary sections, structured for user journey flow and Google crawlability. Pages marked <strong style="color:var(--mid-green)">★ Priority</strong> launch in Phase 1.</p>
+
+    <div class="sitemap-count">
+      <div class="count-item"><div class="count-number">42</div><div class="count-label">Total Pages</div></div>
+      <div class="count-item"><div class="count-number">7</div><div class="count-label">Core Sections</div></div>
+      <div class="count-item"><div class="count-number">3</div><div class="count-label">Build Phases</div></div>
+      <div class="count-item"><div class="count-number">12</div><div class="count-label">Phase 1 Priority</div></div>
+    </div>
+
+    <div style="height:2px"></div>
+
+    <div class="sitemap-grid">
+
+      <div class="sitemap-col priority">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">🏠</div>
+          <div>
+            <div class="sitemap-col-title">Home <span class="priority-badge">★ Priority</span></div>
+            <div class="sitemap-col-url">/</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>Hero + Quote Capture Widget</li>
+          <li>Why PrimeTurf (Brand Pillars)</li>
+          <li>Services Overview (4 segments)</li>
+          <li>Featured Projects Gallery</li>
+          <li>Google Reviews Bar</li>
+          <li>Turf Selector Tool</li>
+          <li>Process Overview (3 steps)</li>
+          <li>WhatsApp CTA Bar (sticky)</li>
+          <li>Blog / Advice Preview</li>
+          <li>Trust Badges + Guarantees</li>
+        </ul>
+      </div>
+
+      <div class="sitemap-col priority">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">🌿</div>
+          <div>
+            <div class="sitemap-col-title">Products <span class="priority-badge">★ Priority</span></div>
+            <div class="sitemap-col-url">/products</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>All Products (filtered grid)</li>
+          <li>Residential Range</li>
+          <li class="sub">Garden & Lawn Series</li>
+          <li class="sub">Pet-Friendly Range</li>
+          <li class="sub">Child-Safe Play Turf</li>
+          <li>Sport & Performance</li>
+          <li class="sub">Football / Rugby Grade</li>
+          <li class="sub">Golf & Putting Greens</li>
+          <li>Commercial & Landscaping</li>
+          <li>Individual Product Pages</li>
+          <li>Product Comparison Tool</li>
+          <li>Request a Sample</li>
+        </ul>
+      </div>
+
+      <div class="sitemap-col priority">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">🔧</div>
+          <div>
+            <div class="sitemap-col-title">Services <span class="priority-badge">★ Priority</span></div>
+            <div class="sitemap-col-url">/services</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>Residential Installation</li>
+          <li>Estates & HOA Projects</li>
+          <li>Schools & Sports Facilities</li>
+          <li>Commercial Landscaping</li>
+          <li>Repairs & Maintenance</li>
+          <li>Consultation & Site Visit</li>
+          <li>Turf Removal & Prep</li>
+          <li>Ongoing Aftercare Plans</li>
+        </ul>
+      </div>
+
+      <div class="sitemap-col priority">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">🖼️</div>
+          <div>
+            <div class="sitemap-col-title">Projects <span class="priority-badge">★ Priority</span></div>
+            <div class="sitemap-col-url">/projects</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>All Projects (masonry grid)</li>
+          <li>Filter: Residential</li>
+          <li>Filter: Estate & HOA</li>
+          <li>Filter: School / Sport</li>
+          <li>Filter: Commercial</li>
+          <li>Individual Project Pages</li>
+          <li class="sub">Before & After Gallery</li>
+          <li class="sub">Client Quote + Rating</li>
+          <li class="sub">Turf Product Used</li>
+          <li class="sub">Related Projects (3)</li>
+          <li>Submit Your Project</li>
+        </ul>
+      </div>
+
+      <div class="sitemap-col">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">📍</div>
+          <div>
+            <div class="sitemap-col-title">Areas Served</div>
+            <div class="sitemap-col-url">/areas</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>All Areas (Gauteng hub)</li>
+          <li>Johannesburg</li>
+          <li class="sub">Sandton · Fourways</li>
+          <li class="sub">Midrand · Centurion</li>
+          <li class="sub">Soweto · Roodepoort</li>
+          <li>Pretoria / Tshwane</li>
+          <li class="sub">Waterkloof · Brooklyn</li>
+          <li class="sub">Menlyn · Hatfield</li>
+          <li>East Rand</li>
+          <li>West Rand</li>
+          <li>National Projects</li>
+          <li>Free Quote by Area</li>
+        </ul>
+      </div>
+
+      <div class="sitemap-col">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">📖</div>
+          <div>
+            <div class="sitemap-col-title">Advice & Blog</div>
+            <div class="sitemap-col-url">/advice</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>All Articles</li>
+          <li>Buying Guides</li>
+          <li>Installation Tips</li>
+          <li>Care & Maintenance</li>
+          <li>Product Comparisons</li>
+          <li>SA-Specific Advice</li>
+          <li class="sub">Water restrictions & turf</li>
+          <li class="sub">UV & heat resistance</li>
+          <li class="sub">Pet-safe options</li>
+          <li>Cost Calculator Guide</li>
+          <li>FAQ Mega-Page</li>
+        </ul>
+      </div>
+
+      <div class="sitemap-col">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">👤</div>
+          <div>
+            <div class="sitemap-col-title">About PrimeTurf</div>
+            <div class="sitemap-col-url">/about</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>Our Story</li>
+          <li>Our Team</li>
+          <li>Why We're Different</li>
+          <li>Our Process (Step-by-Step)</li>
+          <li>Warranty & Guarantee</li>
+          <li>Community & Sustainability</li>
+          <li>Press & Media</li>
+          <li>Careers</li>
+          <li>Partners & Suppliers</li>
+        </ul>
+      </div>
+
+      <div class="sitemap-col priority">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">💬</div>
+          <div>
+            <div class="sitemap-col-title">Get a Quote <span class="priority-badge">★ Priority</span></div>
+            <div class="sitemap-col-url">/quote</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>Quick Quote Form</li>
+          <li>Step-by-Step Quote Wizard</li>
+          <li class="sub">Space type & size</li>
+          <li class="sub">Product preference</li>
+          <li class="sub">Timeline</li>
+          <li class="sub">Contact + area</li>
+          <li>WhatsApp Direct (primary)</li>
+          <li>Book a Site Visit</li>
+          <li>Sample Request</li>
+          <li>PayFast Deposit Hold</li>
+          <li>Thank You / Next Steps</li>
+        </ul>
+      </div>
+
+      <div class="sitemap-col">
+        <div class="sitemap-col-header">
+          <div class="sitemap-col-icon">⚙️</div>
+          <div>
+            <div class="sitemap-col-title">Utility Pages</div>
+            <div class="sitemap-col-url">/—</div>
+          </div>
+        </div>
+        <ul class="sitemap-pages">
+          <li>Contact Us</li>
+          <li>Testimonials & Reviews</li>
+          <li>Privacy Policy (POPIA)</li>
+          <li>Terms & Conditions</li>
+          <li>Warranty Policy</li>
+          <li>HTML Sitemap</li>
+          <li>404 / Error Page</li>
+          <li>Thank You Pages</li>
+          <li>Maintenance Guide PDF</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 PAGE DETAIL -->
+<section id="pages" class="pages-bg">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-number">02 · Page Structure</div>
+    <h2 class="section-title">Section-by-Section <em>Blueprint</em></h2>
+    <p class="section-desc">Each priority page broken into named sections with conversion logic, CTAs, and component recommendations.</p>
+
+    <!-- HOME -->
+    <div class="page-blueprint">
+      <div class="page-bp-header">
+        <div class="page-bp-icon">🏠</div>
+        <div class="page-bp-name">Home Page</div>
+        <div class="page-bp-url">/</div>
+      </div>
+      <div class="page-bp-goal"><strong>Goal:</strong> Communicate premium positioning instantly, direct the visitor to their correct segment (residential, estate, school, sport, commercial), and generate a WhatsApp message or quote request within 60 seconds of landing.</div>
+      <div class="page-bp-body">
+        <div class="bp-sections">
+          <div class="bp-section-item">
+            <div class="bp-section-label">§1 — Hero (Above Fold)</div>
+            <div class="bp-section-title">Full-viewport image loop of stunning installs</div>
+            <div class="bp-section-desc">Headline: "Your lawn should be the best thing about your home. Let's make it that." Sub: PrimeTurf installs premium artificial turf across Gauteng. Two CTAs: "Get Your Free Quote" (primary) + WhatsApp button. Trust bar: ★★★★★ Google Reviews · Gauteng's Premium Turf Specialist · 10-Year Warranty</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§2 — Segment Selector</div>
+            <div class="bp-section-title">Who are you installing for?</div>
+            <div class="bp-section-desc">5 large clickable cards: Residential Home · Estate / HOA · School / Sport · Commercial / Office · I'm Not Sure. Each card routes to the relevant service page or quote form with pre-filled context. Mobile: horizontal scroll carousel.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§3 — Why PrimeTurf</div>
+            <div class="bp-section-title">4 brand pillars as icon cards</div>
+            <div class="bp-section-desc">Premium Quality · Effortless Perfection · Honest Expertise · Lasting Value. One-line explainer each. Subtle hover animation. No jargon — speak to outcomes, not features.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§4 — Featured Projects</div>
+            <div class="bp-section-title">3 editorial-style before/after cards</div>
+            <div class="bp-section-desc">Each: project photo (after), suburb/area, space type, turf product used, one-line client quote. CTA: "See This Project" → Project detail page. Rotates quarterly — always show the most relevant seasonal installs.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§5 — The Process</div>
+            <div class="bp-section-title">How it works in 3 steps</div>
+            <div class="bp-section-desc">Step 1: Free Consultation & Quote → Step 2: Expert Installation → Step 3: Enjoy Your Perfect Lawn. Clean iconographic layout. CTA under each step. No friction — make the journey feel simple and safe.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§6 — Testimonials</div>
+            <div class="bp-section-title">Auto-scroll carousel, pause on hover</div>
+            <div class="bp-section-desc">Mix of homeowner, estate manager, school principal, and sport club quotes. Include suburb (Sandton, Waterkloof, etc.) for local SEO relevance and social proof. Star rating + Google Reviews link. Link to dedicated Testimonials page.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§7 — Advice Feed</div>
+            <div class="bp-section-title">Latest 3 blog / advice articles</div>
+            <div class="bp-section-desc">Editorial card layout. Category tag + 2-line excerpt + read time + "Read More." Positions PrimeTurf as the expert source, not just a supplier.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§8 — Floating WhatsApp</div>
+            <div class="bp-section-title">Sticky bubble on all pages, all screen sizes</div>
+            <div class="bp-section-desc">Pre-filled message: "Hi PrimeTurf, I'm interested in getting a quote for artificial turf." On desktop: animated nudge bar at bottom after 45s. On mobile: always visible. Highest-converting SA channel.</div>
+          </div>
+        </div>
+        <div class="bp-tags">
+          <span class="bp-tag">💬 WhatsApp Float</span>
+          <span class="bp-tag">🔍 Segment Selector Widget</span>
+          <span class="bp-tag">⭐ Google Reviews Trust</span>
+          <span class="bp-tag">📍 Home SEO: Artificial Turf Gauteng</span>
+          <span class="bp-tag">🎁 Lead Magnet: Free Turf Guide PDF</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="page-blueprint">
+      <div class="page-bp-header">
+        <div class="page-bp-icon">🌿</div>
+        <div class="page-bp-name">Products — Filtered Grid + Detail Pages</div>
+        <div class="page-bp-url">/products</div>
+      </div>
+      <div class="page-bp-goal"><strong>Goal:</strong> Help any visitor find the right turf product for their specific use case in under 2 minutes. Drive sample requests and quote submissions — not just passive browsing.</div>
+      <div class="page-bp-body">
+        <div class="bp-sections">
+          <div class="bp-section-item">
+            <div class="bp-section-label">§1 — Filter Bar (Sticky)</div>
+            <div class="bp-section-title">Use Case / Pile Height / Budget / Colour</div>
+            <div class="bp-section-desc">Use Case: Lawn / Pet / Play / Sport / Commercial. Pile Height: Short (20mm) / Mid (35mm) / Lush (45mm+). Budget: Entry / Mid / Premium. Result count updates live: "8 products match your space." Mobile: slides up as bottom sheet.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§2 — Product Cards</div>
+            <div class="bp-section-title">Image + product name + use case badges</div>
+            <div class="bp-section-desc">Pile height · Warranty · UV rating · Price from (per m²). "View Product" + "Request Sample" buttons on each card. "Best for: Pets / Kids / Sports" tag. Compare toggle (max 3 products).</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§3 — Product Detail Page</div>
+            <div class="bp-section-title">Full spec sheet + installed photo gallery</div>
+            <div class="bp-section-desc">Hero image (installed in a real home), product name, pile height, backing type, UV warranty, recommended use cases. Technical spec accordion. Real installed photos (swipeable). Related products. WhatsApp "Ask about this product" sidebar. Add to quote button.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§4 — "Not Sure?" Section</div>
+            <div class="bp-section-title">3-question product matcher quiz</div>
+            <div class="bp-section-desc">Appears after scrolling past 6 products. "Tell us about your space" → 3 quick questions → "Here are your top 2 matches" → WhatsApp CTA. Converts undecided visitors who would otherwise leave.</div>
+          </div>
+        </div>
+        <div class="bp-tags">
+          <span class="bp-tag">🔍 Live Filter Widget</span>
+          <span class="bp-tag">📦 Sample Request CTA</span>
+          <span class="bp-tag">⚖️ Product Comparison Tool</span>
+          <span class="bp-tag">💬 WhatsApp Per Product</span>
+          <span class="bp-tag">📍 SEO: Artificial Grass Specifications SA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="page-blueprint">
+      <div class="page-bp-header">
+        <div class="page-bp-icon">🖼️</div>
+        <div class="page-bp-name">Projects — Portfolio & Before/After</div>
+        <div class="page-bp-url">/projects</div>
+      </div>
+      <div class="page-bp-goal"><strong>Goal:</strong> This is PrimeTurf's most powerful trust page. Real installs, real clients, real results. Every project page should make a visitor think: "I want exactly that." Drive quote requests via visual desire, not copy.</div>
+      <div class="page-bp-body">
+        <div class="bp-sections">
+          <div class="bp-section-item">
+            <div class="bp-section-label">§1 — Masonry Grid</div>
+            <div class="bp-section-title">Filterable by segment + suburb</div>
+            <div class="bp-section-desc">Masonry/Pinterest-style grid — varied sizes for visual interest. Filter: All / Residential / Estate / School / Sport / Commercial. Filter by suburb (Sandton, Waterkloof, Midrand) for hyper-local SEO. Hover state shows area + project type.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§2 — Project Detail Page</div>
+            <div class="bp-section-title">Before & After slider + full story</div>
+            <div class="bp-section-desc">Drag-to-reveal before/after image slider. Project summary: suburb, size (m²), turf product used, timeline. Client quote (with name, suburb, and star rating). Full photo gallery (8–12 images). Turf product used — linked to product page. "I want this for my space" CTA → quote form pre-filled with project type.</div>
+          </div>
+        </div>
+        <div class="bp-tags">
+          <span class="bp-tag">📸 Before/After Slider</span>
+          <span class="bp-tag">📍 Suburb-Level SEO</span>
+          <span class="bp-tag">💬 "I Want This" WhatsApp CTA</span>
+          <span class="bp-tag">⭐ Client Reviews Per Project</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUOTE -->
+    <div class="page-blueprint">
+      <div class="page-bp-header">
+        <div class="page-bp-icon">💬</div>
+        <div class="page-bp-name">Get a Quote — Primary Conversion Page</div>
+        <div class="page-bp-url">/quote</div>
+      </div>
+      <div class="page-bp-goal"><strong>Goal:</strong> Remove all friction from first contact. SA clients want WhatsApp. Others want a form. Give both. Make it feel like the start of something exciting, not a support ticket. Every element on this page should build confidence.</div>
+      <div class="page-bp-body">
+        <div class="bp-sections">
+          <div class="bp-section-item">
+            <div class="bp-section-label">§1 — Hero</div>
+            <div class="bp-section-title">"Your perfect lawn starts with one conversation"</div>
+            <div class="bp-section-desc">Clean, warm, no-pressure heading. Response time promise: "We reply within 2 hours on WhatsApp · 24 hours by email." Trust signals visible: Google rating, years in business, number of successful installs.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§2 — Channel Selector</div>
+            <div class="bp-section-title">WhatsApp (primary) or Quote Wizard</div>
+            <div class="bp-section-desc">WhatsApp large button (most-used SA channel). Quote Wizard for detailed enquiries. Book a Site Visit (for decided clients). Sample Request (for browsers). Each channel uses pre-filled context from the page they came from.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§3 — Quote Wizard (5 Steps)</div>
+            <div class="bp-section-title">Step-by-step guided form with progress bar</div>
+            <div class="bp-section-desc">Step 1: What type of space? (Home / Estate / School / Sport / Commercial). Step 2: Approximate size (m² slider + "I'll measure later" option). Step 3: Priority? (Realism / Pet-safe / Budget / Sport-grade). Step 4: Timeline (Urgent / 1 month / Planning ahead). Step 5: Contact details + suburb + POPIA consent. Submit → Thank You + instant WhatsApp confirmation.</div>
+          </div>
+          <div class="bp-section-item">
+            <div class="bp-section-label">§4 — PayFast Deposit</div>
+            <div class="bp-section-title">Hold your install date with R500</div>
+            <div class="bp-section-desc">For clients who've received a quote and are ready to commit. PayFast integration: Credit/Debit Card, Instant EFT, Masterpass. Clear refund policy inline. SSL badge visible. Removes the "I'll think about it" delay — schedule is real and fills up.</div>
+          </div>
+        </div>
+        <div class="bp-tags">
+          <span class="bp-tag">💬 WhatsApp Primary CTA</span>
+          <span class="bp-tag">💳 PayFast Deposit</span>
+          <span class="bp-tag">🔒 POPIA Consent + SSL</span>
+          <span class="bp-tag">📋 5-Step Quote Wizard</span>
+          <span class="bp-tag">📅 Book a Site Visit</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<!-- 03 FEATURES -->
+<section id="features" class="features-bg">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-number">03 · Recommended Features</div>
+    <h2 class="section-title" style="color:#fff;">Components & <em>Functionality Spec</em></h2>
+    <p class="section-desc">The tools and interactions that turn a beautiful website into a lead-generation engine.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <div class="feature-name">WhatsApp Integration — All Touchpoints</div>
+        <p class="feature-desc">South Africa's highest-converting lead channel for home improvement. Surface it within the first 3 seconds on every page — not buried in the footer.</p>
+        <p class="feature-detail">Pre-filled message templates per page: Home → "Hi PrimeTurf, I'd love a quote for my garden." Product page → "Hi, I'm interested in [Product Name] for my space." Project page → "Hi, I saw the [suburb] project and want something similar." Fixed floating bubble (mobile, always on). Sticky nudge bar after 40s on desktop.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚖️</div>
+        <div class="feature-name">Before & After Slider</div>
+        <p class="feature-desc">The single most powerful conversion tool for a turf installation business. A drag-reveal before/after on the home page alone will outperform any amount of copy.</p>
+        <p class="feature-detail">CSS/JS drag-reveal slider. Mobile: swipe gesture. On home page: full-width hero section. On project pages: embedded in the project narrative. Each slider labelled with suburb and product used — local SEO and trust combined.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <div class="feature-name">Product Selector / Turf Finder Widget</div>
+        <p class="feature-desc">Reduces "analysis paralysis" for buyers who don't know which product to choose. A 3-question interactive quiz that recommends the right turf — and moves them to a quote.</p>
+        <p class="feature-detail">Appears on: Home (§2), /products, and individual service pages. Questions: Space type → Priority (looks/durability/budget/pet-safe) → Timeline. Result: 2 recommended products with "Get a Quote for This" CTA. No email required — reduces friction.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📐</div>
+        <div class="feature-name">Cost Calculator (Estimate Tool)</div>
+        <p class="feature-desc">Visitors who know a rough cost are dramatically more likely to enquire. A transparent calculator builds trust and positions PrimeTurf as honest before the first conversation.</p>
+        <p class="feature-detail">Input: area size (m²) slider + product tier (entry/mid/premium). Output: estimated installed cost range in ZAR. Clear disclaimer: "Final quote includes site visit and ground prep assessment." CTA under result: "Get Your Accurate Quote" → WhatsApp or form. Embedded on /quote and /products pages.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-name">Google Reviews Integration</div>
+        <p class="feature-desc">Third-party trust signals outperform any testimonial you write yourself. Google stars are the first thing most Gauteng buyers check before making contact.</p>
+        <p class="feature-detail">Embed live Google Reviews widget: home hero trust bar, footer (every page), /projects page, /quote page. Auto-refresh — new reviews appear without developer intervention. Include reviewer suburb when available. Link to full Google Business Profile.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <div class="feature-name">PayFast Deposit System</div>
+        <p class="feature-desc">Converts quotes into committed installations. A R500–R1,000 deposit to hold a date is a low-friction commitment that dramatically reduces quote dropoff.</p>
+        <p class="feature-detail">PayFast integration on /quote and /projects pages. Supported: Credit/Debit Card, Instant EFT, Masterpass. Trigger: shown after quote wizard completion and in post-quote email sequence. Clear refund terms. SSL trust badge adjacent. Future: PayFlex / PayJustNow instalment option for larger projects.</p>
+      </div>
+    </div>
+
+    <!-- Feature Matrix -->
+    <div class="section-number" style="margin-bottom:24px;">Feature Priority Matrix</div>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Purpose</th>
+          <th>Market</th>
+          <th>Priority</th>
+          <th>Phase</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="priority-high">
+          <td>WhatsApp Float Button</td>
+          <td>Instant SA lead conversion</td>
+          <td>All</td>
+          <td>Critical</td>
+          <td class="phase-1">Phase 1</td>
+        </tr>
+        <tr class="priority-high">
+          <td>Before & After Slider</td>
+          <td>Visual desire + trust</td>
+          <td>All</td>
+          <td>Critical</td>
+          <td class="phase-1">Phase 1</td>
+        </tr>
+        <tr class="priority-high">
+          <td>5-Step Quote Wizard</td>
+          <td>Qualify leads, capture details</td>
+          <td>All</td>
+          <td>High</td>
+          <td class="phase-1">Phase 1</td>
+        </tr>
+        <tr class="priority-high">
+          <td>Google Reviews Widget</td>
+          <td>Trust signal (most-checked SA)</td>
+          <td>All</td>
+          <td>High</td>
+          <td class="phase-1">Phase 1</td>
+        </tr>
+        <tr>
+          <td>PayFast Deposit Integration</td>
+          <td>Convert quote to commitment</td>
+          <td>SA</td>
+          <td>High</td>
+          <td class="phase-1">Phase 1</td>
+        </tr>
+        <tr>
+          <td>Cost Calculator Tool</td>
+          <td>Transparency + lead magnet</td>
+          <td>All</td>
+          <td>High</td>
+          <td class="phase-1">Phase 1</td>
+        </tr>
+        <tr>
+          <td>Suburb-Level Project Pages</td>
+          <td>Hyper-local SEO + trust</td>
+          <td>Gauteng</td>
+          <td>High</td>
+          <td class="phase-1">Phase 1</td>
+        </tr>
+        <tr>
+          <td>Turf Selector / Finder Quiz</td>
+          <td>Reduce product confusion</td>
+          <td>All</td>
+          <td>Medium</td>
+          <td class="phase-2">Phase 2</td>
+        </tr>
+        <tr>
+          <td>Product Comparison Tool</td>
+          <td>Help buyers decide faster</td>
+          <td>All</td>
+          <td>Medium</td>
+          <td class="phase-2">Phase 2</td>
+        </tr>
+        <tr>
+          <td>Sample Request System</td>
+          <td>Physical touch converts browsers</td>
+          <td>Residential</td>
+          <td>Medium</td>
+          <td class="phase-2">Phase 2</td>
+        </tr>
+        <tr>
+          <td>Newsletter / Advice Email</td>
+          <td>Nurture undecided leads</td>
+          <td>All</td>
+          <td>Medium</td>
+          <td class="phase-2">Phase 2</td>
+        </tr>
+        <tr>
+          <td>PayFlex / PayJustNow</td>
+          <td>Affordability for large projects</td>
+          <td>SA</td>
+          <td>Medium</td>
+          <td class="phase-2">Phase 2</td>
+        </tr>
+        <tr>
+          <td>Video Testimonials</td>
+          <td>Highest-trust social proof</td>
+          <td>All</td>
+          <td>Low</td>
+          <td class="phase-3">Phase 3</td>
+        </tr>
+        <tr>
+          <td>AR Lawn Preview Tool</td>
+          <td>See turf in your own garden</td>
+          <td>Residential</td>
+          <td>Low</td>
+          <td class="phase-3">Phase 3</td>
+        </tr>
+        <tr>
+          <td>Live Chat (WhatsApp-backed)</td>
+          <td>Immediate response feel</td>
+          <td>All</td>
+          <td>Low</td>
+          <td class="phase-3">Phase 3</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 CONVERSION -->
+<section id="conversion">
+  <div class="section">
+    <div class="section-number">04 · Conversion Optimisation</div>
+    <h2 class="section-title">Turning Browsers <em>Into Buyers</em></h2>
+    <p class="section-desc">Artificial turf is a considered purchase — the website's job is not to close the sale. It is to earn the quote request. Every interaction should feel inevitable, not pressured.</p>
+
+    <div class="quote-block">
+      <div class="quote-text">Turf installation is a <em>trust purchase.</em> The client is inviting your team into their home. Before they pick up the phone, they've already decided whether they trust you — based entirely on what your website shows them.</div>
+      <div class="quote-source">PrimeTurf · Conversion Philosophy</div>
+    </div>
+
+    <div class="conversion-grid">
+      <div class="conv-card">
+        <div class="conv-title">Language & CTA Philosophy</div>
+        <div class="conv-headline">Replace transactional with outcome-driven</div>
+        <ul class="conv-list">
+          <li>"Get Your Free Quote" over "Contact Us" — specific, low-risk, benefit-clear</li>
+          <li>"See This Project" over "View Gallery" — narrative pull, not navigation</li>
+          <li>"Book a Free Site Visit" over "Book Now" — no pressure, high intent signal</li>
+          <li>"Request a Sample" over "Learn More" — physical touch drives conversion</li>
+          <li>"Hold Your Date" over "Pay Deposit" — excitement, not obligation</li>
+        </ul>
+      </div>
+      <div class="conv-card">
+        <div class="conv-title">Trust Signals — Placement Rules</div>
+        <div class="conv-headline">Visible before the first scroll ends</div>
+        <ul class="conv-list">
+          <li>Google ★★★★★ widget: Home hero bar, /quote page, /projects, footer</li>
+          <li>10-Year Warranty badge: Home, all product pages, /services, /quote</li>
+          <li>POPIA compliance note: /quote, Quote Wizard, PayFast section</li>
+          <li>Install count / years in business: About page, Home §3</li>
+          <li>Before/After slider: Home page §1 or §2 — never buried below the fold</li>
+          <li>PayFast / SSL secure icons: adjacent to any pricing or payment action</li>
+        </ul>
+      </div>
+      <div class="conv-card">
+        <div class="conv-title">Lead Magnets</div>
+        <div class="conv-headline">Give value before asking for commitment</div>
+        <ul class="conv-list">
+          <li>"The PrimeTurf Buyer's Guide" — free PDF, email gate. 8 pages: what to look for, questions to ask any installer, red flags, cost guide, aftercare tips</li>
+          <li>"Which Turf Is Right for You?" quiz — no email required, 3 questions, instant result, WhatsApp CTA. Low friction entry point for undecided buyers</li>
+          <li>Cost Estimate Calculator — transparent, no capture required. Builds trust. "Get your accurate quote" CTA at result stage captures warm leads</li>
+          <li>Free Turf Sample — physical samples mailed to shortlisted clients. Name + address capture. Very high close rate for sample recipients</li>
+        </ul>
+      </div>
+      <div class="conv-card">
+        <div class="conv-title">Urgency & Scarcity (Honest Only)</div>
+        <div class="conv-headline">Never manufactured. Always real.</div>
+        <ul class="conv-list">
+          <li>"Installation slots fill 3–4 weeks out in summer" — seasonal, factual</li>
+          <li>"Next available site visit: [date]" — auto-updated from calendar</li>
+          <li>"End-of-season pricing on [Product Name] — limited stock" — only when true</li>
+          <li>No fake countdown timers. PrimeTurf's brand is built on honesty — manufactured urgency destroys exactly the trust the brand works to build</li>
+        </ul>
+      </div>
+      <div class="conv-card">
+        <div class="conv-title">Post-Enquiry Nurture</div>
+        <div class="conv-headline">The follow-up is half the sale</div>
+        <ul class="conv-list">
+          <li>Instant WhatsApp auto-reply (within 2 min) when Quote Wizard submitted: "Hi [Name]! We've received your request for [suburb]. Our team will call you within 2 hours."</li>
+          <li>Email welcome sequence (3 over 5 days): Project showcase → What to expect → Client story from same area</li>
+          <li>Retargeting pixel (Meta + Google): serve project photos and reviews for 30 days post-visit</li>
+          <li>Post-install WhatsApp: "Your turf is looking incredible! We'd love a Google review when you get a moment." — drives organic trust loop</li>
+        </ul>
+      </div>
+      <div class="conv-card">
+        <div class="conv-title">WhatsApp Conversion Playbook</div>
+        <div class="conv-headline">SA's highest-converting channel, used right</div>
+        <ul class="conv-list">
+          <li>Every page has a WhatsApp button with context-specific pre-filled message</li>
+          <li>Home: "Hi PrimeTurf, I'm interested in getting a quote for artificial turf"</li>
+          <li>Product: "Hi, I'd like to know more about [Product] for my [space type]"</li>
+          <li>Project: "Hi, I love the [suburb] project. Can we do something similar for me?"</li>
+          <li>Response SLA: 2 hours max during business hours. After-hours: auto-reply with next morning contact promise</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-gold"></div>
+
+<!-- 05 SEO -->
+<section id="seo" class="seo-bg">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-number">05 · Local SEO Strategy</div>
+    <h2 class="section-title">Dominating Gauteng <em>Turf Search</em></h2>
+    <p class="section-desc">PrimeTurf has a structural SEO advantage: suburb-level installation pages and specific product categories that generalist competitors can't serve with the same authority.</p>
+
+    <div class="seo-grid">
+      <div class="seo-card">
+        <div class="seo-title">Google Business Profile</div>
+        <div class="seo-headline">The #1 Gauteng local SEO lever — do this first</div>
+        <p class="seo-body">Fully optimised GBP with Gauteng service area, all service categories (Artificial Turf Supplier, Landscaping, Sports Facility), 50+ project photos, weekly posts, Q&A populated. Actively solicit Google reviews after every install — this is PrimeTurf's most compounding asset. Category: "Artificial Turf Supplier" + "Landscaping Contractor."</p>
+      </div>
+      <div class="seo-card">
+        <div class="seo-title">Priority Keywords — Phase 1</div>
+        <div class="seo-headline">Own these before expanding</div>
+        <div class="keyword-tags">
+          <span class="keyword-tag hot">artificial turf Gauteng</span>
+          <span class="keyword-tag hot">artificial grass Sandton</span>
+          <span class="keyword-tag hot">artificial turf installation Pretoria</span>
+          <span class="keyword-tag">fake lawn Johannesburg</span>
+          <span class="keyword-tag">astroturf Midrand</span>
+          <span class="keyword-tag">artificial grass Centurion</span>
+          <span class="keyword-tag hot">artificial grass cost South Africa</span>
+          <span class="keyword-tag">pet-friendly artificial turf SA</span>
+          <span class="keyword-tag">school sports turf Gauteng</span>
+        </div>
+      </div>
+      <div class="seo-card">
+        <div class="seo-title">Suburb-Level Pages (SEO Powerhouse)</div>
+        <div class="seo-headline">One page per major Gauteng suburb served</div>
+        <p class="seo-body" style="margin-bottom:16px;">Each /areas/[suburb] page: 600–800 words of unique content. Why artificial turf is ideal for [suburb]'s conditions. Local projects in that suburb (photos + quotes). Price guide for that area. "Get a quote for [suburb]" CTA. This strategy is what separates PrimeTurf from competitors who have one generic "Gauteng" page.</p>
+        <div class="keyword-tags">
+          <span class="keyword-tag hot">/areas/sandton</span>
+          <span class="keyword-tag hot">/areas/waterkloof</span>
+          <span class="keyword-tag hot">/areas/midrand</span>
+          <span class="keyword-tag">/areas/centurion</span>
+          <span class="keyword-tag">/areas/fourways</span>
+          <span class="keyword-tag">/areas/brooklyn-pretoria</span>
+        </div>
+      </div>
+      <div class="seo-card">
+        <div class="seo-title">Blog / Advice SEO (Long-tail)</div>
+        <div class="seo-headline">Rank for research-phase searches</div>
+        <div class="keyword-tags" style="margin-bottom:16px;">
+          <span class="keyword-tag hot">how much does artificial turf cost in SA</span>
+          <span class="keyword-tag">best artificial grass for dogs South Africa</span>
+          <span class="keyword-tag">artificial turf water restrictions Gauteng</span>
+          <span class="keyword-tag hot">artificial grass vs natural grass SA</span>
+          <span class="keyword-tag">how long does artificial turf last</span>
+          <span class="keyword-tag">artificial turf for school sports field</span>
+          <span class="keyword-tag">astroturf heat problem South Africa</span>
+        </div>
+        <p class="seo-body">Publish 2 articles/week at launch. Evergreen guides updated annually. Every article ends with a project photo CTA. The blog becomes the top-of-funnel that the suburb pages and product pages cannot serve alone.</p>
+      </div>
+      <div class="seo-card">
+        <div class="seo-title">Schema Markup</div>
+        <div class="seo-headline">Tell Google exactly what PrimeTurf is</div>
+        <p class="seo-body">LocalBusiness schema on homepage (with Gauteng service radius). Product schema on all product pages. Review schema (Google Reviews feed). FAQPage schema on FAQ and advice pages. BreadcrumbList on all pages. HowTo schema on installation guide articles. This alone will lift rankings for local queries within 60–90 days of launch.</p>
+      </div>
+      <div class="seo-card">
+        <div class="seo-title">SA Directories & Backlinks</div>
+        <div class="seo-headline">Build domain authority from day one</div>
+        <p class="seo-body">List on: Houzz SA · My Business · Bark.com SA · Bidorbuy Business · SA Yellow Pages · local Joburg/Pretoria lifestyle & property blogs. Guest post on SA garden, property, and estate management blogs. Reach out to estate agents in target suburbs — a "preferred supplier" mention on a Sandton estate agent's site is worth 20 generic directory listings.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--deep-green);padding:48px;border-radius:4px;">
+      <div class="section-number" style="color:var(--lime-gold);margin-bottom:20px;">Technical SA-Specific Requirements</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+        <div>
+          <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--lime-gold);margin-bottom:12px;">Hosting & Speed</p>
+          <p style="font-size:0.85rem;font-weight:300;line-height:1.75;color:rgba(255,255,255,0.5);">Host on Hetzner SA (Cape Town) or use Cloudflare CDN with SA PoP. SA mobile users dominate — Core Web Vitals must pass on 4G/LTE. Page load under 2.5s on mobile is non-negotiable for Gauteng search ranking.</p>
+        </div>
+        <div>
+          <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--lime-gold);margin-bottom:12px;">POPIA Compliance</p>
+          <p style="font-size:0.85rem;font-weight:300;line-height:1.75;color:rgba(255,255,255,0.5);">South Africa's data protection law (equiv. GDPR). Required: Cookie consent, explicit data collection consent on all forms, data processing notice, clear privacy policy. Compulsory for all SA websites. Non-compliance is a reputational and legal risk.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 06 TECH -->
+<section id="tech">
+  <div class="section">
+    <div class="section-number">06 · Technical Recommendations</div>
+    <h2 class="section-title">Build Stack for <em>SA Performance & Budget</em></h2>
+    <p class="section-desc">Three viable options — tiered by budget and growth ambition. All are built for South African hosting, PayFast, WhatsApp, and POPIA compliance.</p>
+
+    <div class="tech-grid">
+      <div class="tech-card recommended">
+        <div class="tech-label">★ Recommended · Best Balance</div>
+        <div class="tech-name light">Option A</div>
+        <div class="tech-tagline light">WordPress + Kadence + Hetzner SA</div>
+        <ul class="tech-list light">
+          <li><strong style="color:rgba(255,255,255,0.8)">CMS:</strong> WordPress 6.x (self-hosted)</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">Page Builder:</strong> Kadence Blocks (faster than Elementor)</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">Hosting:</strong> Hetzner SA — Cape Town server, R150–300/mo</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">Payments:</strong> PayFast for WooCommerce (R350 plugin)</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">WhatsApp:</strong> WP Social Chat plugin (free)</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">SEO:</strong> Rank Math Pro (best local SEO in WP)</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">Forms:</strong> Gravity Forms — best multi-step wizard</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">Gallery:</strong> FooGallery or Envira (before/after support)</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">Build cost:</strong> R20k–R45k (SA developer)</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">Monthly running:</strong> R800–R1,500 all-in</li>
+          <li><strong style="color:rgba(255,255,255,0.8)">Build time:</strong> 6–10 weeks</li>
+        </ul>
+      </div>
+      <div class="tech-card option-b">
+        <div class="tech-label" style="color:var(--mid-green);">Option B · Design-Forward</div>
+        <div class="tech-name dark">Webflow</div>
+        <div class="tech-tagline dark">Premium visuals · International focus</div>
+        <ul class="tech-list dark">
+          <li><strong style="color:var(--deep-green)">CMS:</strong> Webflow CMS (products, projects, blog)</li>
+          <li><strong style="color:var(--deep-green)">Hosting:</strong> Webflow cloud ~$39/mo + Cloudflare CDN</li>
+          <li><strong style="color:var(--deep-green)">Payments:</strong> PayFast via custom HTML embed</li>
+          <li><strong style="color:var(--deep-green)">WhatsApp:</strong> Custom wa.me links + HTML float button</li>
+          <li><strong style="color:var(--deep-green)">SEO:</strong> Good built-in, less flexible schema than WP</li>
+          <li><strong style="color:var(--deep-green)">Forms:</strong> Typeform or Jotform for Quote Wizard</li>
+          <li><strong style="color:var(--deep-green)">Build cost:</strong> R30k–R60k (specialist Webflow developer)</li>
+          <li><strong style="color:var(--deep-green)">Monthly running:</strong> R1,200–R1,800</li>
+          <li><strong style="color:var(--deep-green)">Build time:</strong> 5–8 weeks</li>
+          <li><strong style="color:var(--deep-green)">Limitation:</strong> PayFlex integration more complex</li>
+        </ul>
+      </div>
+      <div class="tech-card option-c">
+        <div class="tech-label" style="color:var(--text-muted);">Option C · Phase 3+</div>
+        <div class="tech-name dark">Next.js Headless</div>
+        <div class="tech-tagline dark">Best performance · Developer-dependent</div>
+        <ul class="tech-list dark">
+          <li><strong style="color:var(--deep-green)">CMS:</strong> Sanity.io or Contentful (headless)</li>
+          <li><strong style="color:var(--deep-green)">Hosting:</strong> Vercel + Cloudflare SA edge</li>
+          <li><strong style="color:var(--deep-green)">Payments:</strong> PayFast API direct integration</li>
+          <li><strong style="color:var(--deep-green)">Performance:</strong> Best Core Web Vitals for SA mobile</li>
+          <li><strong style="color:var(--deep-green)">Best for:</strong> When volume exceeds manual quote handling</li>
+          <li><strong style="color:var(--deep-green)">Build cost:</strong> R80k–R150k (dev team of 2–3)</li>
+          <li><strong style="color:var(--deep-green)">Monthly running:</strong> R3k–R6k (hosting + retainer)</li>
+          <li><strong style="color:var(--deep-green)">Build time:</strong> 16–24 weeks</li>
+          <li><strong style="color:var(--deep-green)">Recommendation:</strong> Year 2+ when scale justifies it</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-number" style="margin-bottom:32px;">Essential SA-Specific Integrations</div>
+    <div class="integrations-row">
+      <div class="integration-card">
+        <div class="int-name">PayFast</div>
+        <p class="int-body">SA's most trusted payment gateway. Credit/Debit card, Instant EFT, Masterpass. R2/transaction + 3.5% on cards. No monthly fee under R3k volume. Use for deposit holds on confirmed quotes.</p>
+      </div>
+      <div class="integration-card">
+        <div class="int-name">WhatsApp Business</div>
+        <p class="int-body">Start with wa.me links (free, immediate). Upgrade to WhatsApp Business App for response templates. Full API (via 360dialog) only when enquiries exceed 50/week — that's a good problem to have.</p>
+      </div>
+      <div class="integration-card">
+        <div class="int-name">PayFlex / PayJustNow</div>
+        <p class="int-body">Buy-now-pay-later for SA clients. 3 × zero-interest instalments. Increases conversion for R8k+ installs by 25–40% in comparable SA verticals. Add in Phase 2 when quote volume is established.</p>
+      </div>
+      <div class="integration-card">
+        <div class="int-name">POPIA Compliance</div>
+        <p class="int-body">SA's data protection law (equiv. GDPR), compulsory since July 2021. Required: Cookie consent, explicit capture consent on all forms, data processing notice, privacy policy page. Non-negotiable for any SA site taking personal data.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--deep-green);padding:48px;margin-top:2px;border-radius:4px;">
+      <div class="section-number" style="color:var(--lime-gold);margin-bottom:20px;">Our Recommendation for PrimeTurf Now</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#fff;line-height:1.5;margin-bottom:20px;">Start with <em style="color:var(--lime-gold)">Option A (WordPress + Kadence + Hetzner SA)</em> — lowest cost, highest local SEO flexibility, full PayFast and PayFlex support, WhatsApp plugin out-of-the-box, and a large pool of SA developers who know it well.</div>
+      <p style="font-size:0.88rem;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.45);">Invest in Rank Math Pro + Hetzner Cape Town server from day one. These two decisions compound faster than any other technical choice over 12 months. Build the Quote Wizard in Gravity Forms — most powerful multi-step form in the WP ecosystem. Add suburb pages from launch — not as a Phase 2 afterthought. Migrate to Option C (headless) only when monthly quote volume exceeds what your team can manually manage. That's the right problem to have.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">PrimeTurf</div>
+    <div class="footer-tagline">Premium Turf. Perfect Lawns. · Website Blueprint 2026</div>
+  </div>
+  <div class="footer-meta">
+    Website Strategy 2026<br>
+    Gauteng · National Expansion<br>
+    Premium Artificial Grass Solutions
+  </div>
+</footer>
+
+</body>
+</html>
